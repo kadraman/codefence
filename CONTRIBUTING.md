@@ -102,8 +102,9 @@ npx --package=file:/path/to/codefence codefence scan --staged
 ### Maintainer prerequisites
 
 - npm account with publish access to the `codefence` package
-- Two-factor authentication enabled on npm
-- Logged in locally: `npm login` (or `NPM_TOKEN` in CI with access to the scope)
+- Two-factor authentication enabled on npm (required)
+- Trusted publisher configured on npmjs (see below) — no `NPM_TOKEN` is used anywhere
+- Logged in locally only for the one-time first publish: `npm login`
 
 ### Versioning
 
@@ -142,54 +143,41 @@ Note: `npm pack` produces a tarball named like `codefence-1.0.0.tgz`.
 
 `publishConfig.access` is set to `public` in `package.json`.
 
-**First publish**
+**First publish** (one-time; already done for `v0.1.0`) — from a logged-in CLI with 2FA:
 
 ```bash
+npm login
 npm publish --access public
 ```
 
-**Subsequent releases**
+**Subsequent releases — automated via tag push (issue #18)**
 
 ```bash
-# After bumping version in package.json
-git add package.json package-lock.json
-git commit -m "chore: release v1.1.0"
-git tag v1.1.0
-git push origin main --tags
-npm publish
+npm version minor        # or patch; creates the commit + vX.Y.Z tag
+git push origin main --tags   # the tag push triggers .github/workflows/release.yaml
 ```
 
-### CI publish (recommended)
+`.github/workflows/release.yaml` runs lint + tests, verifies the tag matches `package.json`, then publishes with `npm publish --provenance --access public` using **npm trusted publishing (OIDC)** — no `NPM_TOKEN` secret — and creates the GitHub Release for the tag with `SHA256SUMS`. Provenance attestations are generated automatically with trusted publishing.
 
-Store an npm automation token as `NPM_TOKEN` and publish on tag:
+### Trusted publisher setup (one-time — do interactively with 2FA)
 
-```yaml
-# Example — add .github/workflows/release.yml when ready
-on:
-  push:
-    tags:
-      - "v*"
-jobs:
-  publish:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-          registry-url: "https://registry.npmjs.org"
-      - run: npm ci
-      - run: npm test
-      - run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-```
+2FA-bypass tokens are being deprecated (sensitive account ops ~Aug 2026, direct publish ~Jan 2027 — see the [GitHub Changelog](https://blog.github.com/changelog/2026-07-08-npm-install-time-security-and-gat-bypass2fa-deprecation/)), so configure this by hand now:
+
+1. Go to <https://www.npmjs.com/package/codefence/settings> → **Trusted publishing** tab → *Add trusted publisher* → **GitHub Actions**:
+   - Organization/user: `kadraman`
+   - Repository: `codefence`
+   - Workflow filename: `release.yaml` (i.e. `.github/workflows/release.yaml`)
+   - Environment: `release`
+   - Allowed action: **`publish`** — configs created after 2026-09-03 default to "stage publish" only, so tick direct `npm publish` explicitly
+2. Recommended: `npm access set mfa=publish` on the package, disabling access-token publishing so only OIDC (or interactive 2FA) can publish.
+3. CLI alternative (npm ≥ v11): `npm trust github --allow-publish` from this repo.
 
 ### After publish
 
-- Verify at https://www.npmjs.com/package/codefence
-- Consumers pin: `"codefence": "^1.1.0"`
-- GitHub release notes for the tag
+- Verify at <https://www.npmjs.com/package/codefence> (provenance badge on the version)
+- `npm view codefence versions` and `npm audit signatures codefence`
+- The workflow creates the GitHub Release for the tag with `SHA256SUMS`; edit the notes if needed
+- Consumers pin: `"codefence": "^0.1.0"`
 
 ### Consumer install
 
@@ -201,4 +189,4 @@ npm install -g codefence
 npx --package=codefence codefence scan --staged
 ```
 
-GitHub installs (`github:kadraman/codefence`) remain supported for forks and pre-release testing.
+GitHub installs (`github:kadraman/codefence`) remain supported for forks and pre-release testing. Note for npm v12+: git dependencies and dependency lifecycle scripts are opt-in there — install with `npm install --allow-git` and approve the `prepare` build script (`npm approve-scripts codefence`).
