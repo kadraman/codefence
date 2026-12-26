@@ -1,6 +1,6 @@
 import { ConfidenceLevel, Finding } from "../../types";
 
-export const BUILTIN_SECRET_RULES_VERSION = "2026-05-25";
+export const BUILTIN_SECRET_RULES_VERSION = "2026-12-26";
 export const DEFAULT_SECRET_ENTROPY_THRESHOLD = 4.2;
 export const DEFAULT_SECRET_MIN_LENGTH = 12;
 export const DEFAULT_SECRET_RULES_CACHE_TTL_MS = 24 * 60 * 60 * 1000;

@@ -7,7 +7,7 @@ scan:
   verbose: false
 
 paths:
-  # Keep fixture trees out of git-based scans in this repo.
+  # Keep example fixture trees out of git-based scans in this repo.
   git_ignored_prefixes:
     - examples/
 

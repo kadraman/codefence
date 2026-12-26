@@ -24,6 +24,25 @@ const BENIGN_ASSIGNMENT_KEYS = new Set([
   "resolved"
 ]);
 
+/** Assignment keys that hold regex patterns — benign only inside rule-definition files. */
+const RULE_DEFINITION_KEYS = new Set(["pattern", "patterns", "pattern-regex", "pattern-either"]);
+
+/** Recognize Semgrep-style rule bundles: a YAML file with a top-level `rules:` list of `- id:` entries. */
+function isRuleDefinitionFile(filePath: string, lines: string[]): boolean {
+  if (!/\.(?:ya?ml)$/i.test(filePath)) {
+    return false;
+  }
+  let hasRulesKey = false;
+  for (const line of lines) {
+    if (/^rules:\s*$/.test(line)) {
+      hasRulesKey = true;
+    } else if (hasRulesKey && /^\s*-\s+id:\s*\S/.test(line)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 /** Values that are clearly public registry/URL metadata, not credentials.
  *  Require path-only URLs: no userinfo (`@`), query (`?`), or fragment (`#`). */
 const BENIGN_VALUE_PATTERNS: RegExp[] = [
@@ -67,6 +86,7 @@ export function findEntropySecrets(
   options: SecretScanOptions
 ): Finding[] {
   const findings: Finding[] = [];
+  const ruleDefinitionFile = isRuleDefinitionFile(filePath, lines);
 
   lines.forEach((line, index) => {
     for (const match of line.matchAll(GENERIC_ASSIGNMENT_REGEX)) {
@@ -76,6 +96,9 @@ export function findEntropySecrets(
         continue;
       }
       if (key && BENIGN_ASSIGNMENT_KEYS.has(key)) {
+        continue;
+      }
+      if (ruleDefinitionFile && key && RULE_DEFINITION_KEYS.has(key)) {
         continue;
       }
       if (isBenignAssignmentValue(value)) {

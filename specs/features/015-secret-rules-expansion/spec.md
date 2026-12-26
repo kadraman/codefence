@@ -2,7 +2,7 @@
 title: "Additional built-in secret detection rules"
 id: 15
 slug: "secret-rules-expansion"
-status: draft
+status: in-progress
 authors: ["@kadraman"]
 created: "2026-12-26"
 updated: "2026-12-26"
@@ -74,10 +74,11 @@ Rules must not log matched secret values — findings keep redaction behavior of
 
 ## Implementation Checklist
 
-- [ ] Cloud provider rules (AWS/GCP/Azure)
-- [ ] Messaging rules (Slack/Discord)
-- [ ] Registry/mail rules (npm/PyPI/SendGrid/Twilio)
-- [ ] JWT + DB connection string rules
+- [x] Cloud provider rules (AWS/GCP/Azure) — batch 1: `secret-aws-access-key-id`, `secret-aws-secret-access-key`, `secret-gcp-api-key`, `secret-gcp-oauth-client-secret`, `secret-azure-storage-account-key`; bundle version `2026-12-26`; zero FP on repo content
+- [x] Messaging rules (Slack/Discord) — batch 2: `secret-slack-token`, `secret-slack-webhook`, `secret-discord-bot-token`
+- [x] Registry/mail rules (npm/PyPI/SendGrid/Twilio) — batch 2: `secret-npm-token`, `secret-pypi-token`, `secret-sendgrid-api-key`, `secret-twilio-api-key`
+- [x] JWT rule — batch 2: `secret-jwt`; plus `secret-github-fine-grained-pat`
+- [x] DB connection strings — already covered by existing `secret-uri-credentials` (postgres/mongodb/mysql/redis schemes with `user:pass@`); coverage asserted in tests
 - [ ] Fixtures + engine tests for each rule
 - [ ] Bundle version bumped; pinning verified
 - [ ] Zero FPs on examples/ and tests/fixtures/
