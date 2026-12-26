@@ -1,0 +1,87 @@
+# Automated npm release for tagged versions (issue #18).
+#
+# Uses npm trusted publishing (OIDC) — NO NPM_TOKEN secret is needed or wanted:
+# the npmjs package "codefence" must have a trusted publisher configured for
+#   repository: kadraman/codefence
+#   workflow:   .github/workflows/release.yaml
+#   environment: release
+# (set up interactively on npmjs.com with 2FA — after ~Aug 2026 a bypass-2FA
+# token can no longer change trusted publishing config).
+#
+# `npm publish --provenance` then attaches a Sigstore provenance statement
+# linking the published package to this exact tag/commit.
+#
+# Reference: https://blog.github.com/changelog/2026-07-08-npm-install-time-security-and-gat-bypass2fa-deprecation/
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write   # create/update the GitHub Release with checksums
+  id-token: write   # npm trusted publishing (OIDC)
+
+environment: release
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint (typecheck)
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Check tag matches package.json version
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          PKG="$(node -p "require('./package.json').version")"
+          if [ "$V" != "$PKG" ]; then
+            echo "tag ${GITHUB_REF_NAME} does not match package.json version ${PKG}"
+            exit 1
+          fi
+
+      - name: Pack tarball and checksum
+        run: |
+          mkdir -p release-assets
+          npm pack --pack-destination release-assets
+          sha256sum release-assets/codefence-*.tgz > release-assets/SHA256SUMS
+          cat release-assets/SHA256SUMS
+
+      - name: Ensure latest npm (provenance support)
+        run: npm install -g npm@latest
+
+      - name: Publish to npm with provenance (trusted publishing)
+        run: npm publish --provenance --access public
+
+      - name: Create GitHub Release with checksums
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          NOTES="Automated release of \`codefence\` ${TAG} to npm with provenance (npm trusted publishing, OIDC). See issue #18."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-assets/SHA256SUMS --clobber
+          else
+            gh release create "$TAG" --title "$TAG" --notes "$NOTES" release-assets/SHA256SUMS
+          fi
