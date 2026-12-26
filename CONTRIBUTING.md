@@ -157,7 +157,9 @@ npm version minor        # or patch; creates the commit + vX.Y.Z tag
 git push origin main --tags   # the tag push triggers .github/workflows/release.yaml
 ```
 
-`.github/workflows/release.yaml` runs lint + tests, verifies the tag matches `package.json`, then publishes with `npm publish --provenance --access public` using **npm trusted publishing (OIDC)** — no `NPM_TOKEN` secret — and creates the GitHub Release for the tag with `SHA256SUMS`. Provenance attestations are generated automatically with trusted publishing.
+`.github/workflows/release.yaml` runs lint + tests, verifies the tag matches `package.json`, then publishes with `npm publish --provenance --access public` using **npm trusted publishing (OIDC)** — no `NPM_TOKEN` secret — smoke-tests the just-published package from the registry (fresh `npm install codefence@$TAG` + `codefence scan` in a temp dir), and creates the GitHub Release for the tag with `SHA256SUMS`. Provenance attestations are generated automatically with trusted publishing.
+
+**Dogfooding rule:** this repo keeps `codefence` itself in `devDependencies` so CI installs the published package. The pin must always point at an **already-published** version — the release workflow runs `npm ci` before publishing — so bump it to the just-released version in a follow-up PR *after* the release, never inside the release commit.
 
 ### Trusted publisher setup (one-time — do interactively with 2FA)
 
