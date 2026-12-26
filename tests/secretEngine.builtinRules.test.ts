@@ -22,7 +22,16 @@ const EXPECTED_BUILTIN_RULE_IDS = [
   "secret-aws-secret-access-key",
   "secret-gcp-api-key",
   "secret-gcp-oauth-client-secret",
-  "secret-azure-storage-account-key"
+  "secret-azure-storage-account-key",
+  "secret-slack-token",
+  "secret-slack-webhook",
+  "secret-discord-bot-token",
+  "secret-npm-token",
+  "secret-pypi-token",
+  "secret-sendgrid-api-key",
+  "secret-twilio-api-key",
+  "secret-jwt",
+  "secret-github-fine-grained-pat"
 ];
 
 test("built-in rules load from bundled Semgrep-style YAML", () => {
