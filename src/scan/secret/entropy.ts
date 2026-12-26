@@ -36,7 +36,7 @@ function isRuleDefinitionFile(filePath: string, lines: string[]): boolean {
   for (const line of lines) {
     if (/^rules:\s*$/.test(line)) {
       hasRulesKey = true;
-    } else if (hasRulesKey && /^\s+-\s+id:\s*\S/.test(line)) {
+    } else if (hasRulesKey && /^\s*-\s+id:\s*\S/.test(line)) {
       return true;
     }
   }

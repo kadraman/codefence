@@ -28,6 +28,16 @@ test("high-entropy rule pattern values are not flagged as secrets", async () => 
   assert.deepEqual(entropy, []);
 });
 
+test("unindented YAML rules sequence is recognized as a rule definition", async () => {
+  // Valid YAML allows sequence dashes at the same indent as the `rules:` key.
+  const findings = await findingsFor(
+    "builtin.yml",
+    ["rules:", "- id: secret-example", "  pattern-regex: 'AccountKey=[A-Za-z0-9+/=]{20,}'", ""].join("\n")
+  );
+  const entropy = findings.filter((f) => f.ruleId === "secret-high-entropy");
+  assert.deepEqual(entropy, []);
+});
+
 test("real credentials in a rule file are still detected by the entropy heuristic", async () => {
   // "session" is not a regex-rule key, so only the entropy heuristic can fire.
   // Built by concatenation so no literal high-entropy string sits in source.
