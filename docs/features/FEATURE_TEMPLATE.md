@@ -10,15 +10,17 @@ scope: "<tag>[|<tag>...]"
 
 `scope` is an **open**, pipe-separated tagging field for filtering specs — **not** a closed enum. Prefer existing tags when they fit; introduce a new lowercase tag when none do.
 
-Common tags already used in this pack (non-exhaustive):
+Common tags used in this project (non-exhaustive):
 
-`product` · `process` · `architecture` · `testing` · `cli` · `scan` · `rules` · `deps` · `output` · `config` · `hooks` · `install` · `mcp` · `agents` · `nfr` · `build` · `docs`
+`product` · `process` · `architecture` · `testing` · `cli` · `scan` · `rules` · `deps` · `output` · `config` · `hooks` · `install` · `mcp` · `agents` · `docs`
 
-Examples: `scan|deps`, `mcp|agents`, `nfr|build|cli|mcp`, `product|process`.
+Examples: `scan|deps`, `mcp|agents`, `cli|config`, `hooks|install`.
+
+Status values: `proposed` | `partial` | `implemented` | `deferred` | `rejected`.
 
 ## Summary
 
-Describe the feature in 2-4 sentences for users of Codefence Go.
+Describe the feature in 2-4 sentences for users of Codefence.
 
 ## Problem Statement
 
@@ -40,34 +42,29 @@ Document command changes, if any:
 - `codefence install-hooks`
 - `codefence pre-commit`
 - `codefence background-scan`
+- `codefence version`
 
 Include flags, defaults, and error behavior.
 
-### MCP Surface
-
-If tools change, document tool names, inputSchema fields, and result shapes.
-
 ### Config And Environment
 
-Document any new/changed environment variables or config inputs.
+Document any new/changed environment variables or `codefence-config.yml` inputs.
 
 ### Examples
 
-Provide before/after examples, including command lines, MCP tool calls, and sample output when relevant.
+Provide before/after examples, including command lines and sample output when relevant.
 
 ## Implementation Plan
 
 ### Areas Touched
 
-Identify expected packages, for example:
+Identify expected files/modules, for example:
 
-- `cmd/codefence`
-- `internal/cli`
-- `internal/scan/*`
-- `internal/mcp`
-- `internal/hooks`
-- `specs/*`
-- `testdata/*`
+- `src/cli.ts`
+- `src/scan/*`
+- `src/hooks/*`
+- `src/install/*`
+- `tests/*`
 
 ### Step-by-Step Plan
 
@@ -75,35 +72,31 @@ Break implementation into small, reviewable steps.
 
 ### Backward Compatibility
 
-State whether this is backward compatible with prior Go releases and with TypeScript CLI parity expectations.
+State whether this is backward compatible with prior releases.
 
 ### Security Considerations
 
 Describe security impact, false positive/false negative risk, and mitigation.
 
-### NFR Impact
-
-Call out binary size / startup risk and measurement plan ([02-nfr-size-startup.md](02-nfr-size-startup.md)).
-
 ## Testing Strategy
 
 ### Unit Tests
 
-List packages/tests to add or update.
+List test files to add or update.
 
-### CLI / MCP Integration Tests
+### Integration Tests
 
 List end-to-end scenarios.
 
 ### Required Validation Commands
 
 ```bash
-go test ./...
-go vet ./...
-./scripts/bench-startup.sh
+npm test
+npm run lint
+npm run codefence
 ```
 
-Feature is not complete until required commands pass (and NFR gate if the change can affect size/startup).
+Feature is not complete until required commands pass.
 
 ## Migration Path
 
@@ -114,8 +107,8 @@ If existing users are impacted, provide exact upgrade steps.
 - [ ] Behavior is documented and unambiguous
 - [ ] Code implemented in planned areas
 - [ ] Tests added/updated
-- [ ] `go test ./...` passes
-- [ ] NFR impact assessed / budgets still green
+- [ ] `npm test` passes
+- [ ] `npm run lint` passes
 - [ ] User-facing docs updated
 
 ## Future Enhancements
@@ -124,12 +117,8 @@ Optional follow-ups explicitly out of scope for this feature.
 
 ## Open Questions
 
-List unresolved decisions that need maintainer input.
+List unresolved decisions that need maintainer input. Must be resolved or explicitly deferred before marking `implemented`.
 
 ## References
 
 Link to relevant specs, PRs, issues, or external references.
-
-## Additional Notes
-
-Any rollout notes, risks, or implementation constraints.
