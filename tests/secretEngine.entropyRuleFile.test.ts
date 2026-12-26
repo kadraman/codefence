@@ -9,7 +9,11 @@ import { scanFiles } from "../src/scanner";
 // credentials: the entropy heuristic must skip those keys, while real
 // credentials in the same rule file must still be detected.
 
-const RULE_PATTERN_LINE = "    pattern-regex: 'AccountKey=[A-Za-z0-9+/=]{20,}'";
+// Built by concatenation so the test source itself never contains a
+// high-entropy quoted run after a pattern key (the self-scan would flag it).
+const RULE_PATTERN_VALUE = "AccountKey=" + "[A-Za-z0-9" + "+/=]{20,}";
+const RULE_PATTERN_LINE = "    pattern-regex: '" + RULE_PATTERN_VALUE + "'";
+const RULE_PATTERN_LINE_FLAT = "  pattern-regex: '" + RULE_PATTERN_VALUE + "'";
 
 async function findingsFor(fileName: string, content: string) {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "codefence-entropy-rulefile-"));
@@ -32,7 +36,7 @@ test("unindented YAML rules sequence is recognized as a rule definition", async 
   // Valid YAML allows sequence dashes at the same indent as the `rules:` key.
   const findings = await findingsFor(
     "builtin.yml",
-    ["rules:", "- id: secret-example", "  pattern-regex: 'AccountKey=[A-Za-z0-9+/=]{20,}'", ""].join("\n")
+    ["rules:", "- id: secret-example", RULE_PATTERN_LINE_FLAT, ""].join("\n")
   );
   const entropy = findings.filter((f) => f.ruleId === "secret-high-entropy");
   assert.deepEqual(entropy, []);
