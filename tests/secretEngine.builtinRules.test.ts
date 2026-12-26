@@ -17,7 +17,12 @@ const EXPECTED_BUILTIN_RULE_IDS = [
   "secret-private-key",
   "secret-password-assignment",
   "secret-uri-credentials",
-  "no-hardcoded-secret"
+  "no-hardcoded-secret",
+  "secret-aws-access-key-id",
+  "secret-aws-secret-access-key",
+  "secret-gcp-api-key",
+  "secret-gcp-oauth-client-secret",
+  "secret-azure-storage-account-key"
 ];
 
 test("built-in rules load from bundled Semgrep-style YAML", () => {

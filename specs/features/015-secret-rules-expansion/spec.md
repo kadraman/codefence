@@ -2,7 +2,7 @@
 title: "Additional built-in secret detection rules"
 id: 15
 slug: "secret-rules-expansion"
-status: draft
+status: in-progress
 authors: ["@kadraman"]
 created: "2026-12-26"
 updated: "2026-12-26"
@@ -74,7 +74,7 @@ Rules must not log matched secret values — findings keep redaction behavior of
 
 ## Implementation Checklist
 
-- [ ] Cloud provider rules (AWS/GCP/Azure)
+- [x] Cloud provider rules (AWS/GCP/Azure) — batch 1: `secret-aws-access-key-id`, `secret-aws-secret-access-key`, `secret-gcp-api-key`, `secret-gcp-oauth-client-secret`, `secret-azure-storage-account-key`; bundle version `2026-12-26`; zero FP on repo content
 - [ ] Messaging rules (Slack/Discord)
 - [ ] Registry/mail rules (npm/PyPI/SendGrid/Twilio)
 - [ ] JWT + DB connection string rules

@@ -220,7 +220,7 @@ Findings tables are sorted by severity (critical first). JSON output uses lowerc
 
 Built-in secret scanning now combines:
 
-- a bundled Semgrep-style YAML pack at `rules/secret/builtin.yml` (version `2026-05-25`) for common tokens, private keys, password-like assignments, and URI credentials
+- a bundled Semgrep-style YAML pack at `rules/secret/builtin.yml` (version `2026-12-26`) for common tokens, cloud provider keys (AWS, GCP, Azure), private keys, password-like assignments, and URI credentials
 - Semgrep-style YAML rule loading from local files or directories
 - entropy-based detection for unknown secret formats
 - deduplicated findings with confidence and evidence summaries
