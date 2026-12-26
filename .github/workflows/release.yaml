@@ -23,8 +23,6 @@ permissions:
   contents: write   # create/update the GitHub Release with checksums
   id-token: write   # npm trusted publishing (OIDC)
 
-environment: release
-
 concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
@@ -33,6 +31,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    environment: release   # must match the npm trusted-publisher environment
     steps:
       - uses: actions/checkout@v4
         with:
