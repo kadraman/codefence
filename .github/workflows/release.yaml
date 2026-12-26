@@ -73,6 +73,27 @@ jobs:
       - name: Publish to npm with provenance (trusted publishing)
         run: npm publish --provenance --access public
 
+      - name: Smoke-test the published package from the registry
+        run: |
+          SMOKE="$(mktemp -d)"
+          cd "$SMOKE"
+          npm init -y >/dev/null
+          # registry propagation can take a few minutes — retry
+          for i in $(seq 1 10); do
+            if npm install "codefence@${GITHUB_REF_NAME#v}" --no-audit --no-fund; then
+              break
+            fi
+            if [ "$i" = "10" ]; then
+              echo "codefence@${GITHUB_REF_NAME#v} never became installable"
+              exit 1
+            fi
+            echo "not on the registry yet (attempt $i/10), waiting 30s"
+            sleep 30
+          done
+          echo 'const ok = 1;' > smoke.ts
+          npx --no-install codefence scan --paths smoke.ts
+          npx --no-install codefence version | grep -F "${GITHUB_REF_NAME#v}"
+
       - name: Create GitHub Release with checksums
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
