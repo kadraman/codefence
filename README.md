@@ -3,11 +3,11 @@
 
 # Codefence
 
-**Codefence AI** is a security scanning tool that provides guardrails for AI-assisted coding. Available as a CLI through the installation of an [`npm`](https://www.npmjs.com/package/codefence) package, it provides security scanning on git-changed or explicit paths. It currently supports secret scanning and dependency vulnerabilities to prevent the exposure of secrets (through context pasting or session persistence), vulnerable recommendations, or hallucinated packages. Integrations are available for Cursor, Claude Code, and GitHub Copilot, as well as a cross-platform Git pre-commit hook and optional IDE background scanning (`codefence install-hooks`).
+**CodeFence** is a security scanning tool that provides guardrails for AI-assisted coding. Available as a CLI through the installation of an [`npm`](https://www.npmjs.com/package/codefence) package, it provides security scanning on git-changed or explicit paths. It currently supports secret scanning and dependency vulnerabilities to prevent the exposure of secrets (through context pasting or session persistence), vulnerable recommendations, or hallucinated packages. Integrations are available for Cursor, Claude Code, and GitHub Copilot, as well as a cross-platform Git pre-commit hook and optional IDE background scanning (`codefence install-hooks`).
 
 ## Prerequisites
 
-To install and run **Codefence AI** you will need:
+To install and run **CodeFence** you will need:
 
 - [Node.js](https://nodejs.org/) 18+
 
@@ -182,7 +182,7 @@ codefence scan --only deps --deps-scope tree --deps-refresh
 codefence scan --only deps --deps-scope tree --paths examples/deps
 ```
 
-With `--deps-scope tree` and no `--only`, Codefence AI still runs **code** on git-changed files and **deps** on every discovered manifest. Set `CODEFENCE_DEPS_SCOPE=tree` to make tree scope the default for deps.
+With `--deps-scope tree` and no `--only`, CodeFence still runs **code** on git-changed files and **deps** on every discovered manifest. Set `CODEFENCE_DEPS_SCOPE=tree` to make tree scope the default for deps.
 
 ### Finding severity
 

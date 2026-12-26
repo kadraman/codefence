@@ -37,6 +37,17 @@ test("aws secret access key in assignment is detected (case-insensitive)", async
   assert.ok(ids.includes("secret-aws-secret-access-key"), `expected aws secret finding, got ${ids}`);
 });
 
+test("aws secret access key ending in + or / is detected before quote, whitespace, and end of input", async () => {
+  const secretPlus = "aB3".repeat(14).slice(0, 39) + "+"; // 40 chars, ends in +
+  const secretSlash = "aB3".repeat(14).slice(0, 39) + "/"; // 40 chars, ends in /
+  const beforeQuote = await ruleIdsFor(`aws_secret_access_key = "${secretPlus}"\n`);
+  assert.ok(beforeQuote.includes("secret-aws-secret-access-key"), `plus before quote, got ${beforeQuote}`);
+  const beforeWhitespace = await ruleIdsFor(`aws_secret_access_key = ${secretSlash} \n`);
+  assert.ok(beforeWhitespace.includes("secret-aws-secret-access-key"), `slash before whitespace, got ${beforeWhitespace}`);
+  const atEndOfInput = await ruleIdsFor(`aws_secret_access_key = ${secretPlus}`);
+  assert.ok(atEndOfInput.includes("secret-aws-secret-access-key"), `plus at end of input, got ${atEndOfInput}`);
+});
+
 test("gcp api key is detected", async () => {
   const ids = await ruleIdsFor(`const key = "${GCP_API_KEY}";\n`);
   assert.ok(ids.includes("secret-gcp-api-key"), `expected gcp api key finding, got ${ids}`);
@@ -59,6 +70,7 @@ test("near-miss cloud credentials are not flagged by the new rules", async () =>
     `const shortGcp = "${"AIza" + "x".repeat(10)}";`, // api key too short
     `const shortOauth = "${"GOCSPX-" + "y".repeat(10)}";`, // client secret too short
     `const shortAwsSecret = 'aws_secret_access_key = "${"a".repeat(20)}"';`, // secret too short
+    `const longAwsSecret = 'aws_secret_access_key = "${"a".repeat(41)}"';`, // secret too long, no partial match
     `const shortAzure = 'AccountKey=${"z".repeat(10)}';`, // account key too short
     `const region = "us-east-1";`, // ordinary string
     ""

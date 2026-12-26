@@ -7,11 +7,9 @@ scan:
   verbose: false
 
 paths:
-  # Keep fixture/rule trees out of git-based scans in this repo (regex
-  # patterns in the rule bundle trip the entropy heuristic — they are data).
+  # Keep example fixture trees out of git-based scans in this repo.
   git_ignored_prefixes:
     - examples/
-    - rules/
 
 deps:
   provider: osv

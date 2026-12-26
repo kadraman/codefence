@@ -13,6 +13,10 @@ const SLACK_TOKEN = "xox" + "b-" + "aB3".repeat(4).slice(0, 12);
 const SLACK_WEBHOOK =
   "https://hooks.slack.com/services/T" + "AB12CD34" + "/B" + "EF56GH78" + "/" + "z9Y".repeat(8).slice(0, 24);
 const DISCORD_TOKEN = "M" + "A1".repeat(12).slice(0, 23) + "." + "bB2".repeat(2) + "." + "cC3".repeat(9);
+// Current format: longer encoded id (up to 26 chars after the prefix letter)
+// and a 38-char signature segment.
+const DISCORD_TOKEN_CURRENT =
+  "N" + "x9Z".repeat(9).slice(0, 25) + "." + "aB_cD8".repeat(2).slice(0, 8) + "." + "eF-gH_".repeat(7).slice(0, 38);
 const NPM_TOKEN = "npm_" + "a1B2".repeat(9);
 const PYPI_TOKEN = "pypi-" + "aB-".repeat(14).slice(0, 42);
 const SENDGRID_KEY = "SG." + "aB_".repeat(8).slice(0, 22) + "." + "cD-".repeat(15).slice(0, 43);
@@ -41,6 +45,24 @@ test("slack token and webhook are detected", async () => {
 test("discord bot token is detected", async () => {
   const ids = await ruleIdsFor(`const t = "${DISCORD_TOKEN}";\n`);
   assert.ok(ids.includes("secret-discord-bot-token"), `got ${ids}`);
+});
+
+test("discord bot token with current lengths (longer id, 38-char signature) is detected", async () => {
+  const ids = await ruleIdsFor(`const t = "${DISCORD_TOKEN_CURRENT}";\n`);
+  assert.ok(ids.includes("secret-discord-bot-token"), `got ${ids}`);
+});
+
+test("discord bot token whose signature ends in a non-word character is detected", async () => {
+  const sigEndingInDash = "cC3".repeat(13).slice(0, 37) + "-"; // 38 chars, ends in -
+  const token = "M" + "A1".repeat(12).slice(0, 23) + "." + "bB2".repeat(2) + "." + sigEndingInDash;
+  const ids = await ruleIdsFor(`const t = "${token}";\n`);
+  assert.ok(ids.includes("secret-discord-bot-token"), `got ${ids}`);
+});
+
+test("discord token with an over-long signature is not partially matched", async () => {
+  const tooLong = DISCORD_TOKEN_CURRENT + "X"; // 39-char signature exceeds the maximum
+  const ids = await ruleIdsFor(`const t = "${tooLong}";\n`);
+  assert.ok(!ids.includes("secret-discord-bot-token"), `got ${ids}`);
 });
 
 test("npm and pypi tokens are detected", async () => {

@@ -21,7 +21,12 @@ const BENIGN_ASSIGNMENT_KEYS = new Set([
   "hash",
   "integrity",
   "registry",
-  "resolved"
+  "resolved",
+  // Rule-definition keys — values are regex patterns, never credentials.
+  "pattern",
+  "patterns",
+  "pattern-regex",
+  "pattern-either"
 ]);
 
 /** Values that are clearly public registry/URL metadata, not credentials.
