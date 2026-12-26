@@ -20,9 +20,9 @@ Extend Codefence dependency extraction so each **language manifest** listed in `
 
 **Remaining gaps:**
 
-1. **Deferred hard cases** — Gradle/Maven BOM and property indirection remain out of scope for exact-pin v1 parsers ([#4](https://github.com/kadraman/codefence-ai/issues/4)).
+1. **Deferred hard cases** — Gradle/Maven BOM and property indirection remain out of scope for exact-pin v1 parsers ([#4](https://github.com/kadraman/codefence/issues/4)).
 2. **Checksum companions** — `go.sum` triggers scans but does not contribute versions (checksum companion only).
-3. **Optional filters** — `--deps-ecosystems` / `CODEFENCE_DEPS_ECOSYSTEMS` are still future enhancements ([#7](https://github.com/kadraman/codefence-ai/issues/7)).
+3. **Optional filters** — `--deps-ecosystems` / `CODEFENCE_DEPS_ECOSYSTEMS` are still future enhancements ([#7](https://github.com/kadraman/codefence/issues/7)).
 
 Related but **out of scope for this feature** (separate specs):
 
@@ -311,11 +311,11 @@ npm run codefence
 ## Future Enhancements
 
 1. Lockfile parsers shared across ecosystems (see also npm [lockfile doc](../013-lockfile-aware-dependency-extraction/spec.md))
-2. `--deps-ecosystems` filter for large monorepos ([#7](https://github.com/kadraman/codefence-ai/issues/7))
+2. `--deps-ecosystems` filter for large monorepos ([#7](https://github.com/kadraman/codefence/issues/7))
 3. Workspace-aware extraction (npm workspaces, Go workspaces, Poetry monorepo)
 4. Private registry aliases in manifests (name mapping only; auth stays out of band)
 5. OSV “query by commit” for Go pseudo-versions (advanced)
-6. Gradle/Maven BOM and property resolution ([#4](https://github.com/kadraman/codefence-ai/issues/4))
+6. Gradle/Maven BOM and property resolution ([#4](https://github.com/kadraman/codefence/issues/4))
 
 ## Open Questions
 

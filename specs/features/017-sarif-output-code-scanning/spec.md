@@ -6,7 +6,7 @@ status: draft
 authors: ["@kadraman"]
 created: "2026-12-26"
 updated: "2026-12-26"
-issue: "https://github.com/kadraman/codefence-ai/issues/11"
+issue: "https://github.com/kadraman/codefence/issues/11"
 area: output
 related:
   - "specs/complete/004-output-formats/spec.md"

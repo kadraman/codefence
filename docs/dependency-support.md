@@ -140,7 +140,7 @@ Delivery order and OSV ecosystem strings: [multi-ecosystem-manifest-extraction.m
 | Document | Purpose |
 | -------- | ------- |
 | [lockfile-aware-dependency-extraction.md](../specs/complete/013-lockfile-aware-dependency-extraction/spec.md) | npm lockfile parsers (shipped) |
-| [multi-ecosystem-manifest-extraction.md](../specs/complete/008-multi-ecosystem-manifest-extraction/spec.md) | Non-npm parsers (implemented; BOM/property resolution deferred to [#4](https://github.com/kadraman/codefence-ai/issues/4)) |
+| [multi-ecosystem-manifest-extraction.md](../specs/complete/008-multi-ecosystem-manifest-extraction/spec.md) | Non-npm parsers (implemented; BOM/property resolution deferred to [#4](https://github.com/kadraman/codefence/issues/4)) |
 | [vulnerable-dependency-scanning-osv.md](../specs/features/009-vulnerable-dependency-scanning-osv/spec.md) | OSV provider, cache, CLI, `--deps-scope tree` |
 
 When adding a parser, update this matrix, the relevant feature spec checklist, and [`src/scan/deps/extract.ts`](../src/scan/deps/extract.ts) in the same change.

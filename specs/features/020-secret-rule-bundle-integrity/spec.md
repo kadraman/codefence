@@ -6,7 +6,7 @@ status: draft
 authors: ["@kadraman"]
 created: "2026-12-26"
 updated: "2026-12-26"
-issue: "https://github.com/kadraman/codefence-ai/issues/14"
+issue: "https://github.com/kadraman/codefence/issues/14"
 area: secrets
 related:
   - "specs/complete/007-semgrep-compatible-secret-engine/spec.md"

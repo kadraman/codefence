@@ -10,7 +10,7 @@ body:
     attributes:
       value: |
         Use this when the change is already an engineering spec, not a vague product idea.
-        Process: [specs/README.md](https://github.com/kadraman/codefence-ai/blob/main/specs/README.md). Index: [specs/STATUS.md](https://github.com/kadraman/codefence-ai/blob/main/specs/STATUS.md).
+        Process: [specs/README.md](https://github.com/kadraman/codefence/blob/main/specs/README.md). Index: [specs/STATUS.md](https://github.com/kadraman/codefence/blob/main/specs/STATUS.md).
 
   - type: input
     id: slug
@@ -26,7 +26,7 @@ body:
     attributes:
       label: Related feature or bug issue
       description: GitHub issue URL, if any
-      placeholder: https://github.com/kadraman/codefence-ai/issues/N
+      placeholder: https://github.com/kadraman/codefence/issues/N
 
   - type: dropdown
     id: area

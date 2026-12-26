@@ -6,7 +6,7 @@ status: draft
 authors: ["<github-handle>"]
 created: "<YYYY-MM-DD>"
 updated: "<YYYY-MM-DD>"
-issue: "<https://github.com/kadraman/codefence-ai/issues/N>"
+issue: "<https://github.com/kadraman/codefence/issues/N>"
 area: cli # cli | config | findings | output | scan | secrets | secure-coding | deps | hooks | install | mcp | docs | testing
 ---
 

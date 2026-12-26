@@ -6,7 +6,7 @@ status: draft
 authors: ["@kadraman"]
 created: "2026-12-25"
 updated: "2026-12-26"
-issue: "https://github.com/kadraman/codefence-ai/issues/2"
+issue: "https://github.com/kadraman/codefence/issues/2"
 area: mcp
 ---
 

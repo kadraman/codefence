@@ -6,7 +6,7 @@ status: draft
 authors: ["@kadraman"]
 created: "2026-12-26"
 updated: "2026-12-26"
-issue: "https://github.com/kadraman/codefence-ai/issues/15"
+issue: "https://github.com/kadraman/codefence/issues/15"
 area: deps
 related:
   - "specs/features/009-vulnerable-dependency-scanning-osv/spec.md"

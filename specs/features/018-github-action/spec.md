@@ -6,7 +6,7 @@ status: draft
 authors: ["@kadraman"]
 created: "2026-12-26"
 updated: "2026-12-26"
-issue: "https://github.com/kadraman/codefence-ai/issues/12"
+issue: "https://github.com/kadraman/codefence/issues/12"
 area: ci
 related:
   - "specs/complete/001-cli-and-commands/spec.md"
@@ -45,7 +45,7 @@ No CLI changes; the action is a thin wrapper. Config file in the scanned repo is
 
 ### Step-by-Step Plan
 
-1. `action.yml` + entrypoint running the packaged CLI (pin action version/tag strategy: `kadraman/codefence-ai@v1` floating tag like fixbrief-ai)
+1. `action.yml` + entrypoint running the packaged CLI (pin action version/tag strategy: `kadraman/codefence@v1` floating tag like fixbrief-ai)
 2. PR comment create/update logic with HTML marker
 3. SARIF upload optional path
 4. Dogfood workflow in this repo

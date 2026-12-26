@@ -10,8 +10,8 @@
 ### Clone and install
 
 ```bash
-git clone https://github.com/kadraman/codefence-ai.git
-cd codefence-ai
+git clone https://github.com/kadraman/codefence.git
+cd codefence
 npm install
 ```
 
@@ -201,4 +201,4 @@ npm install -g codefence
 npx --package=codefence codefence scan --staged
 ```
 
-GitHub installs (`github:kadraman/codefence-ai`) remain supported for forks and pre-release testing.
+GitHub installs (`github:kadraman/codefence`) remain supported for forks and pre-release testing.

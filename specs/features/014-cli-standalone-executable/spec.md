@@ -6,7 +6,7 @@ status: draft
 authors: ["@kadraman"]
 created: "2026-12-26"
 updated: "2026-12-26"
-issue: "https://github.com/kadraman/codefence-ai/issues/8"
+issue: "https://github.com/kadraman/codefence/issues/8"
 area: cli
 related:
   - "specs/complete/001-cli-and-commands/spec.md"
@@ -76,7 +76,7 @@ No new config. `CODEFENCE_*` env vars and `codefence-config.yml` behave identica
 
 ```bash
 # user machine with no Node installed
-curl -L -o codefence https://github.com/kadraman/codefence-ai/releases/download/v0.2.0/codefence-v0.2.0-linux-x64
+curl -L -o codefence https://github.com/kadraman/codefence/releases/download/v0.2.0/codefence-v0.2.0-linux-x64
 chmod +x codefence
 ./codefence scan --staged
 ./codefence version

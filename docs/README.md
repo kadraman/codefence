@@ -10,6 +10,6 @@
 
 This project uses spec-driven development. Specifications live in [`specs/`](../specs/) as numbered folders — `specs/features/NNN-slug/` for active work, `specs/complete/NNN-slug/` for shipped behavior. The index is [specs/STATUS.md](../specs/STATUS.md); process and templates are in [specs/README.md](../specs/README.md) and [specs/_templates/spec.md](../specs/_templates/spec.md).
 
-Active specs: [012 `mcp-server`](../specs/features/012-mcp-server/spec.md) (issue [#2](https://github.com/kadraman/codefence-ai/issues/2)), [009 `vulnerable-dependency-scanning-osv`](../specs/features/009-vulnerable-dependency-scanning-osv/spec.md) (issue [#7](https://github.com/kadraman/codefence-ai/issues/7)).
+Active specs: [012 `mcp-server`](../specs/features/012-mcp-server/spec.md) (issue [#2](https://github.com/kadraman/codefence/issues/2)), [009 `vulnerable-dependency-scanning-osv`](../specs/features/009-vulnerable-dependency-scanning-osv/spec.md) (issue [#7](https://github.com/kadraman/codefence/issues/7)).
 
 Main package reference: [README.md](../README.md) (install, `codefence scan`, Semgrep-compatible secret rules, publishing).

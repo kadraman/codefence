@@ -6,7 +6,7 @@ status: draft
 authors: ["@kadraman"]
 created: "2026-12-26"
 updated: "2026-12-26"
-issue: "https://github.com/kadraman/codefence-ai/issues/16"
+issue: "https://github.com/kadraman/codefence/issues/16"
 area: cli
 related:
   - "specs/complete/001-cli-and-commands/spec.md"

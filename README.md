@@ -42,7 +42,7 @@ npx --package=codefence codefence scan --staged
 
 ```json
 "devDependencies": {
-  "codefence": "github:kadraman/codefence-ai"
+  "codefence": "github:kadraman/codefence"
 }
 ```
 

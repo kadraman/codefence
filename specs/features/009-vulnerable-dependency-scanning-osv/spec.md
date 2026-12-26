@@ -6,7 +6,7 @@ status: in-progress
 authors: ["@kadraman"]
 created: "2026-05-25"
 updated: "2026-12-26"
-issue: "https://github.com/kadraman/codefence-ai/issues/7"
+issue: "https://github.com/kadraman/codefence/issues/7"
 area: deps
 ---
 
@@ -224,7 +224,7 @@ Suggested files (actual):
 | `tests/depsExamples.test.ts` | [x] Fixture integration (stubbed fetch) |
 | `tests/depsDiscoverManifests.test.ts` | [x] `--deps-scope tree` discovery |
 | `tests/scanOptions.test.ts` | [x] CLI flags including deps |
-| `tests/depsCache.test.ts` | [ ] Not added (cache covered indirectly via aspect runs) — [#6](https://github.com/kadraman/codefence-ai/issues/6) |
+| `tests/depsCache.test.ts` | [ ] Not added (cache covered indirectly via aspect runs) — [#6](https://github.com/kadraman/codefence/issues/6) |
 
 ### CLI/Integration Tests
 
@@ -276,22 +276,22 @@ Feature is not complete until both commands pass.
 - [x] **npm lockfile extraction** — `package-lock.json` (v2/v3), `yarn.lock` (Classic), `pnpm-lock.yaml`; see [lockfile-aware-dependency-extraction.md](../complete/013-lockfile-aware-dependency-extraction/spec.md)
 - [x] **Python, Go, Ruby, PHP, JVM, and .NET extraction** — see [multi-ecosystem-manifest-extraction.md](../complete/008-multi-ecosystem-manifest-extraction/spec.md) and [dependency-support.md](../../docs/dependency-support.md)
 - [x] **Rust extraction** — `Cargo.toml` exact `=` pins + `Cargo.lock` crates.io packages
-- [x] **Dependency extraction** for supported ecosystems (npm, Python, Go, Ruby, PHP, JVM, .NET, Rust, Swift) — see [multi-ecosystem-manifest-extraction.md](../complete/008-multi-ecosystem-manifest-extraction/spec.md); Gradle/Maven BOM deferred to [#4](https://github.com/kadraman/codefence-ai/issues/4)
+- [x] **Dependency extraction** for supported ecosystems (npm, Python, Go, Ruby, PHP, JVM, .NET, Rust, Swift) — see [multi-ecosystem-manifest-extraction.md](../complete/008-multi-ecosystem-manifest-extraction/spec.md); Gradle/Maven BOM deferred to [#4](https://github.com/kadraman/codefence/issues/4)
 - [x] **Clearer deps skip messages** when manifests have no extractor (`buildDepsSkipMessage` in deps aspect)
 - [x] **Example fixtures** for Ruby, PHP, JVM, and .NET under [examples/deps/](../../../examples/deps/)
-- [ ] **Custom provider** (`--deps-provider custom`) — CLI flag exists; `queryDependencies` throws until a provider API ships — tracked in [#3](https://github.com/kadraman/codefence-ai/issues/3)
-- [ ] **Provider authentication** for custom/private endpoints — tracked in [#3](https://github.com/kadraman/codefence-ai/issues/3)
-- [ ] **Dedicated deps cache unit tests** (`tests/depsCache.test.ts`) — tracked in [#6](https://github.com/kadraman/codefence-ai/issues/6)
+- [ ] **Custom provider** (`--deps-provider custom`) — CLI flag exists; `queryDependencies` throws until a provider API ships — tracked in [#3](https://github.com/kadraman/codefence/issues/3)
+- [ ] **Provider authentication** for custom/private endpoints — tracked in [#3](https://github.com/kadraman/codefence/issues/3)
+- [ ] **Dedicated deps cache unit tests** (`tests/depsCache.test.ts`) — tracked in [#6](https://github.com/kadraman/codefence/issues/6)
 - [x] **Integration tests** per shipped manifest type (extraction + fixtures) via `tests/depsExamples.test.ts` + `examples/deps` (including Rust/Swift/PHP lock / NuGet lock)
-- [ ] **Raw provider response artifacts** in cache for debugging (optional; see open questions) — tracked in [#6](https://github.com/kadraman/codefence-ai/issues/6)
+- [ ] **Raw provider response artifacts** in cache for debugging (optional; see open questions) — tracked in [#6](https://github.com/kadraman/codefence/issues/6)
 
 ## Future Enhancements
 
 1. Additional npm lockfile coverage (Yarn Berry, `package-lock.json` v1, shrinkwrap) — see [lockfile-aware-dependency-extraction.md](../complete/013-lockfile-aware-dependency-extraction/spec.md)
-2. Additional ecosystems and harder cases (Gradle/Maven BOM, `go.sum` validation) — see [multi-ecosystem-manifest-extraction.md](../complete/008-multi-ecosystem-manifest-extraction/spec.md) and [#4](https://github.com/kadraman/codefence-ai/issues/4)
-3. Multi-provider aggregation with deduplication — [#3](https://github.com/kadraman/codefence-ai/issues/3)
-4. Authenticated provider support with secret-safe credential handling — [#3](https://github.com/kadraman/codefence-ai/issues/3)
-5. Baseline/suppressions for accepted dependency risk — [#5](https://github.com/kadraman/codefence-ai/issues/5)
+2. Additional ecosystems and harder cases (Gradle/Maven BOM, `go.sum` validation) — see [multi-ecosystem-manifest-extraction.md](../complete/008-multi-ecosystem-manifest-extraction/spec.md) and [#4](https://github.com/kadraman/codefence/issues/4)
+3. Multi-provider aggregation with deduplication — [#3](https://github.com/kadraman/codefence/issues/3)
+4. Authenticated provider support with secret-safe credential handling — [#3](https://github.com/kadraman/codefence/issues/3)
+5. Baseline/suppressions for accepted dependency risk — [#5](https://github.com/kadraman/codefence/issues/5)
 
 ## Open Questions
 

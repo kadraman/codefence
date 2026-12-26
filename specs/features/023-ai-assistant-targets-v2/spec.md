@@ -6,7 +6,7 @@ status: draft
 authors: ["@kadraman"]
 created: "2026-12-26"
 updated: "2026-12-26"
-issue: "https://github.com/kadraman/codefence-ai/issues/17"
+issue: "https://github.com/kadraman/codefence/issues/17"
 area: install
 related:
   - "specs/complete/011-ai-assistant-install/spec.md"
