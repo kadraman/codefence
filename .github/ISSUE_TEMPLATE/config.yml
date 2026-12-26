@@ -1,6 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Questions & Discussions
-    url: https://github.com/kadraman/beatbax/discussions
-    about: Please ask questions here instead of opening issues
-`
+  - name: Documentation
+    url: https://github.com/kadraman/codefence-ai#documentation
+    about: Check the documentation before opening an issue.

@@ -1,11 +1,13 @@
 ---
 title: "Config and Environment"
-status: implemented
-owners: ["@kadraman"]
-created: 2026-12-25
-updated: 2026-12-25
-issue: "TBD"
-scope: "cli|config"
+id: 2
+slug: "config-and-environment"
+status: complete
+authors: ["@kadraman"]
+created: "2026-12-25"
+updated: "2026-12-26"
+issue: _none_
+area: config
 ---
 
 ## Summary

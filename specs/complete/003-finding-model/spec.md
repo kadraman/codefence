@@ -1,11 +1,13 @@
 ---
 title: "Finding Model and Severity"
-status: implemented
-owners: ["@kadraman"]
-created: 2026-12-25
-updated: 2026-12-25
-issue: "TBD"
-scope: "scan|output"
+id: 3
+slug: "finding-model"
+status: complete
+authors: ["@kadraman"]
+created: "2026-12-25"
+updated: "2026-12-26"
+issue: _none_
+area: findings
 ---
 
 ## Summary

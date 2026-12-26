@@ -1,22 +1,18 @@
 ---
-title: "<feature-name>"
-status: proposed
-owners: ["<github-handle>"]
-created: <YYYY-MM-DD>
-updated: <YYYY-MM-DD>
-issue: "<link-to-issue-or-pr>"
-scope: "<tag>[|<tag>...]"
+title: "<Feature Title>"
+id: 0
+slug: "<kebab-slug>"
+status: draft
+authors: ["<github-handle>"]
+created: "<YYYY-MM-DD>"
+updated: "<YYYY-MM-DD>"
+issue: "<https://github.com/kadraman/codefence-ai/issues/N>"
+area: cli # cli | config | findings | output | scan | secrets | secure-coding | deps | hooks | install | mcp | docs | testing
 ---
 
-`scope` is an **open**, pipe-separated tagging field for filtering specs — **not** a closed enum. Prefer existing tags when they fit; introduce a new lowercase tag when none do.
+# Feature Specification: <Feature Title>
 
-Common tags used in this project (non-exhaustive):
-
-`product` · `process` · `architecture` · `testing` · `cli` · `scan` · `rules` · `deps` · `output` · `config` · `hooks` · `install` · `mcp` · `agents` · `docs`
-
-Examples: `scan|deps`, `mcp|agents`, `cli|config`, `hooks|install`.
-
-Status values: `proposed` | `partial` | `implemented` | `deferred` | `rejected`.
+Status values: `draft` | `specified` | `planned` | `in-progress` | `complete` | `superseded` | `wont-do` (see [specs/README.md](../README.md)). `area` matches the `area:*` GitHub labels.
 
 ## Summary
 
@@ -109,15 +105,16 @@ If existing users are impacted, provide exact upgrade steps.
 - [ ] Tests added/updated
 - [ ] `npm test` passes
 - [ ] `npm run lint` passes
+- [ ] `npm run codefence` passes
 - [ ] User-facing docs updated
 
 ## Future Enhancements
 
-Optional follow-ups explicitly out of scope for this feature.
+Optional follow-ups explicitly out of scope for this feature. File a GitHub issue for each and link it here.
 
 ## Open Questions
 
-List unresolved decisions that need maintainer input. Must be resolved or explicitly deferred before marking `implemented`.
+List unresolved decisions that need maintainer input. Must be resolved or explicitly deferred before marking `complete`.
 
 ## References
 

@@ -3,6 +3,7 @@ description: Something is not working as expected
 title: "[Bug]: "
 labels:
   - bug
+  - needs triage
 
 body:
   - type: markdown

@@ -42,7 +42,7 @@ npx --package=codefence codefence scan --staged
 
 ```json
 "devDependencies": {
-  "codefence": "github:kadraman/codefence"
+  "codefence": "github:kadraman/codefence-ai"
 }
 ```
 
@@ -295,6 +295,7 @@ Hook details: [docs/HOOKS.md](docs/HOOKS.md).
 | [docs/HOOKS.md](docs/HOOKS.md) | Git pre-commit, background scanner, cache |
 | [docs/dependency-support.md](docs/dependency-support.md) | Dependency ecosystems: npm, Python, Go, Ruby, PHP, JVM, .NET, and Rust shipped; Swift planned |
 | [docs/README.md](docs/README.md) | Documentation index |
+| [specs/STATUS.md](specs/STATUS.md) | Feature spec index (spec-driven development) |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Development, tests, npm publish |
 
 ## Development and release

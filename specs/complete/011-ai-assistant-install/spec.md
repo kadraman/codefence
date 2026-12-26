@@ -1,11 +1,13 @@
 ---
 title: "AI Assistant Install"
-status: implemented
-owners: ["@kadraman"]
-created: 2026-12-25
-updated: 2026-12-25
-issue: "TBD"
-scope: "install|agents|docs"
+id: 11
+slug: "ai-assistant-install"
+status: complete
+authors: ["@kadraman"]
+created: "2026-12-25"
+updated: "2026-12-26"
+issue: _none_
+area: install
 ---
 
 ## Summary

@@ -14,7 +14,7 @@ Treat this repository as production code and prefer safe, minimal, test-backed c
 
 When implementing or changing behavior, follow this order:
 
-1. `docs/features/*.md` (feature behavior and scope, when present)
+1. `specs/features/*/spec.md` and [specs/STATUS.md](../specs/STATUS.md) (feature behavior and scope)
 2. `README.md` (user-facing behavior and commands)
 3. `docs/AI-ASSISTANTS.md` and `docs/HOOKS.md` (integration behavior)
 4. `CONTRIBUTING.md` (repo workflows and expectations)
@@ -25,7 +25,7 @@ Do not invent features or undocumented flags. If behavior is unclear, ask or kee
 ## Repository Reality Checks
 
 - Module type is currently `commonjs` (`package.json`), not ESM-only.
-- `docs/features/` may be empty initially; once feature docs are added, treat them as highest-priority specs.
+- Active specs in `specs/features/` are the highest-priority specs; shipped specs live in `specs/complete/` (find them via `specs/STATUS.md`).
 - Local scans are embedded and run via `codefence scan --staged`.
 
 ## Coding Rules

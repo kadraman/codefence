@@ -1,11 +1,13 @@
 ---
 title: "CLI and Commands"
-status: implemented
-owners: ["@kadraman"]
-created: 2026-12-25
-updated: 2026-12-25
-issue: "TBD"
-scope: "cli"
+id: 1
+slug: "cli-and-commands"
+status: complete
+authors: ["@kadraman"]
+created: "2026-12-25"
+updated: "2026-12-26"
+issue: _none_
+area: cli
 ---
 
 ## Summary

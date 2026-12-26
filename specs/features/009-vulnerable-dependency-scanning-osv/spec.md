@@ -1,18 +1,20 @@
 ---
 title: "Vulnerable Dependency Scanning With OSV Default"
-status: partial
-owners: ["@kadraman"]
-created: 2026-05-25
-updated: 2026-09-06
-issue: "TBD"
-scope: "scan|cli|hooks|docs"
+id: 9
+slug: "vulnerable-dependency-scanning-osv"
+status: in-progress
+authors: ["@kadraman"]
+created: "2026-05-25"
+updated: "2026-12-26"
+issue: "https://github.com/kadraman/codefence-ai/issues/7"
+area: deps
 ---
 
 ## Summary
 
 This feature adds dependency vulnerability scanning to Codefence using an external vulnerability source, with OSV as the default provider. The scanner should detect when dependency manifests change, resolve affected packages, and query the provider API for known vulnerabilities. The provider integration must be configurable, but work out of the box against OSV.
 
-**Implementation status (2026-09-06):** OSV scanning, CLI, cache, HTTP/2, severity mapping, tree-scope manifest discovery, npm extraction (exact `package.json` pins + lockfiles), **Python** (`requirements.txt`, `Pipfile`, `pyproject.toml`, `Pipfile.lock`, `poetry.lock`, `uv.lock`), **Go** (`go.mod`), **Ruby** (`Gemfile`, `Gemfile.lock`), **PHP** (`composer.json`, `composer.lock`), **JVM** (`pom.xml`, `build.gradle`, `build.gradle.kts`), **.NET** (`*.csproj`, `packages.config`, `*.sln` → `.csproj`, `packages.lock.json`), **Rust** (`Cargo.toml` / `Cargo.lock`), and **Swift** (`Package.swift`, `Package.resolved`) are **shipped**. `go.sum` remains trigger-only; Gradle/Maven BOM resolution and custom providers remain **open** (see checklist). Ecosystem matrix: [dependency-support.md](../dependency-support.md).
+**Implementation status (2026-09-06):** OSV scanning, CLI, cache, HTTP/2, severity mapping, tree-scope manifest discovery, npm extraction (exact `package.json` pins + lockfiles), **Python** (`requirements.txt`, `Pipfile`, `pyproject.toml`, `Pipfile.lock`, `poetry.lock`, `uv.lock`), **Go** (`go.mod`), **Ruby** (`Gemfile`, `Gemfile.lock`), **PHP** (`composer.json`, `composer.lock`), **JVM** (`pom.xml`, `build.gradle`, `build.gradle.kts`), **.NET** (`*.csproj`, `packages.config`, `*.sln` → `.csproj`, `packages.lock.json`), **Rust** (`Cargo.toml` / `Cargo.lock`), and **Swift** (`Package.swift`, `Package.resolved`) are **shipped**. `go.sum` remains trigger-only; Gradle/Maven BOM resolution and custom providers remain **open** (see checklist). Ecosystem matrix: [dependency-support.md](../../docs/dependency-support.md).
 
 ## Problem Statement
 
@@ -160,7 +162,7 @@ Expected implementation areas:
 
 1. [x] Add dependency scanning aspect identifier and registry wiring.
 2. [x] Implement manifest detection and changed-file trigger logic.
-3. [x] Implement dependency extraction per manifest type — npm `package.json` exact pins plus `package-lock.json`, `yarn.lock` (Classic), and `pnpm-lock.yaml`; see [lockfile-aware-dependency-extraction.md](./implemented/lockfile-aware-dependency-extraction.md).
+3. [x] Implement dependency extraction per manifest type — npm `package.json` exact pins plus `package-lock.json`, `yarn.lock` (Classic), and `pnpm-lock.yaml`; see [lockfile-aware-dependency-extraction.md](../complete/013-lockfile-aware-dependency-extraction/spec.md).
 4. [x] Define provider abstraction and normalized finding schema.
 5. [x] Implement OSV provider client with HTTP/2 preference and HTTP/1.1 size-limit-safe behavior.
 6. [x] Implement caching with TTL and refresh controls.
@@ -222,7 +224,7 @@ Suggested files (actual):
 | `tests/depsExamples.test.ts` | [x] Fixture integration (stubbed fetch) |
 | `tests/depsDiscoverManifests.test.ts` | [x] `--deps-scope tree` discovery |
 | `tests/scanOptions.test.ts` | [x] CLI flags including deps |
-| `tests/depsCache.test.ts` | [ ] Not added (cache covered indirectly via aspect runs) |
+| `tests/depsCache.test.ts` | [ ] Not added (cache covered indirectly via aspect runs) — [#6](https://github.com/kadraman/codefence-ai/issues/6) |
 
 ### CLI/Integration Tests
 
@@ -271,30 +273,30 @@ Feature is not complete until both commands pass.
 
 ### Open / partial
 
-- [x] **npm lockfile extraction** — `package-lock.json` (v2/v3), `yarn.lock` (Classic), `pnpm-lock.yaml`; see [lockfile-aware-dependency-extraction.md](./implemented/lockfile-aware-dependency-extraction.md)
-- [x] **Python, Go, Ruby, PHP, JVM, and .NET extraction** — see [multi-ecosystem-manifest-extraction.md](./implemented/multi-ecosystem-manifest-extraction.md) and [dependency-support.md](../dependency-support.md)
+- [x] **npm lockfile extraction** — `package-lock.json` (v2/v3), `yarn.lock` (Classic), `pnpm-lock.yaml`; see [lockfile-aware-dependency-extraction.md](../complete/013-lockfile-aware-dependency-extraction/spec.md)
+- [x] **Python, Go, Ruby, PHP, JVM, and .NET extraction** — see [multi-ecosystem-manifest-extraction.md](../complete/008-multi-ecosystem-manifest-extraction/spec.md) and [dependency-support.md](../../docs/dependency-support.md)
 - [x] **Rust extraction** — `Cargo.toml` exact `=` pins + `Cargo.lock` crates.io packages
-- [x] **Dependency extraction** for supported ecosystems (npm, Python, Go, Ruby, PHP, JVM, .NET, Rust, Swift) — see [multi-ecosystem-manifest-extraction.md](./implemented/multi-ecosystem-manifest-extraction.md); Gradle/Maven BOM deferred to [#11](https://github.com/kadraman/codefence/issues/11)
+- [x] **Dependency extraction** for supported ecosystems (npm, Python, Go, Ruby, PHP, JVM, .NET, Rust, Swift) — see [multi-ecosystem-manifest-extraction.md](../complete/008-multi-ecosystem-manifest-extraction/spec.md); Gradle/Maven BOM deferred to [#4](https://github.com/kadraman/codefence-ai/issues/4)
 - [x] **Clearer deps skip messages** when manifests have no extractor (`buildDepsSkipMessage` in deps aspect)
-- [x] **Example fixtures** for Ruby, PHP, JVM, and .NET under [examples/deps/](../../examples/deps/)
-- [ ] **Custom provider** (`--deps-provider custom`) — CLI flag exists; `queryDependencies` throws until a provider API ships
-- [ ] **Provider authentication** for custom/private endpoints
-- [ ] **Dedicated deps cache unit tests** (`tests/depsCache.test.ts`)
+- [x] **Example fixtures** for Ruby, PHP, JVM, and .NET under [examples/deps/](../../../examples/deps/)
+- [ ] **Custom provider** (`--deps-provider custom`) — CLI flag exists; `queryDependencies` throws until a provider API ships — tracked in [#3](https://github.com/kadraman/codefence-ai/issues/3)
+- [ ] **Provider authentication** for custom/private endpoints — tracked in [#3](https://github.com/kadraman/codefence-ai/issues/3)
+- [ ] **Dedicated deps cache unit tests** (`tests/depsCache.test.ts`) — tracked in [#6](https://github.com/kadraman/codefence-ai/issues/6)
 - [x] **Integration tests** per shipped manifest type (extraction + fixtures) via `tests/depsExamples.test.ts` + `examples/deps` (including Rust/Swift/PHP lock / NuGet lock)
-- [ ] **Raw provider response artifacts** in cache for debugging (optional; see open questions)
+- [ ] **Raw provider response artifacts** in cache for debugging (optional; see open questions) — tracked in [#6](https://github.com/kadraman/codefence-ai/issues/6)
 
 ## Future Enhancements
 
-1. Additional npm lockfile coverage (Yarn Berry, `package-lock.json` v1, shrinkwrap) — see [lockfile-aware-dependency-extraction.md](./implemented/lockfile-aware-dependency-extraction.md)
-2. Additional ecosystems and harder cases (Gradle/Maven BOM, `go.sum` validation) — see [multi-ecosystem-manifest-extraction.md](./implemented/multi-ecosystem-manifest-extraction.md) and [#11](https://github.com/kadraman/codefence/issues/11)
-3. Multi-provider aggregation with deduplication
-4. Authenticated provider support with secret-safe credential handling
-5. Baseline/suppressions for accepted dependency risk
+1. Additional npm lockfile coverage (Yarn Berry, `package-lock.json` v1, shrinkwrap) — see [lockfile-aware-dependency-extraction.md](../complete/013-lockfile-aware-dependency-extraction/spec.md)
+2. Additional ecosystems and harder cases (Gradle/Maven BOM, `go.sum` validation) — see [multi-ecosystem-manifest-extraction.md](../complete/008-multi-ecosystem-manifest-extraction/spec.md) and [#4](https://github.com/kadraman/codefence-ai/issues/4)
+3. Multi-provider aggregation with deduplication — [#3](https://github.com/kadraman/codefence-ai/issues/3)
+4. Authenticated provider support with secret-safe credential handling — [#3](https://github.com/kadraman/codefence-ai/issues/3)
+5. Baseline/suppressions for accepted dependency risk — [#5](https://github.com/kadraman/codefence-ai/issues/5)
 
 ## Open Questions
 
 1. ~~Should dependency scanning be included in default scan aspects or opt-in initially?~~ **Resolved:** Default aspect is `code` only; `deps` auto-runs when dependency manifests are in the git/`--paths` scope, or when `--deps-scope tree` is set (unless `--only` / `--skip deps`).
-2. ~~Which lockfiles are in scope for initial implementation?~~ **Resolved:** All names in [Manifest Triggers](#manifest-triggers) trigger scans and tree discovery; npm version resolution from `package-lock.json`, `yarn.lock` (Classic), and `pnpm-lock.yaml` is shipped — see [lockfile-aware-dependency-extraction.md](./implemented/lockfile-aware-dependency-extraction.md).
+2. ~~Which lockfiles are in scope for initial implementation?~~ **Resolved:** All names in [Manifest Triggers](#manifest-triggers) trigger scans and tree discovery; npm version resolution from `package-lock.json`, `yarn.lock` (Classic), and `pnpm-lock.yaml` is shipped — see [lockfile-aware-dependency-extraction.md](../complete/013-lockfile-aware-dependency-extraction/spec.md).
 3. ~~What is the exact timeout/retry policy for provider calls?~~ **Resolved (v1):** Configurable timeout via `--deps-timeout` (default 15s); batch POST and GET enrichment each use `RETRY_DELAYS_MS` (immediate attempt + one retry after 300ms); enrichment concurrency capped at 8. No exponential backoff in v1.
 4. Should provider responses be persisted as raw cache artifacts for debugging? **Open.**
 5. ~~How should severity be mapped when provider metadata is incomplete?~~ **Resolved:** OSV text labels map directly; numeric CVSS uses ≥9 critical, ≥7 high, ≥4 medium, &lt;4 low; unknown metadata defaults to `medium`.

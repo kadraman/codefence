@@ -1,11 +1,13 @@
 ---
 title: "Secure-Coding Rules"
-status: implemented
-owners: ["@kadraman"]
-created: 2026-12-25
-updated: 2026-12-25
-issue: "TBD"
-scope: "scan|rules"
+id: 6
+slug: "secure-coding-rules"
+status: complete
+authors: ["@kadraman"]
+created: "2026-12-25"
+updated: "2026-12-26"
+issue: _none_
+area: secure-coding
 ---
 
 ## Summary

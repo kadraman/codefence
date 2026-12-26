@@ -1,11 +1,13 @@
 ---
 title: "Semgrep-Compatible Secret Engine"
-status: implemented
-owners: ["@kadraman"]
-created: 2026-05-25
-updated: 2026-05-25
-issue: "TBD"
-scope: "scan|rules|cli|docs"
+id: 7
+slug: "semgrep-compatible-secret-engine"
+status: complete
+authors: ["@kadraman"]
+created: "2026-05-25"
+updated: "2026-12-26"
+issue: _none_
+area: secrets
 ---
 
 ## Summary

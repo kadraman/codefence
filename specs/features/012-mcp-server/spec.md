@@ -1,11 +1,13 @@
 ---
 title: "MCP Server for AI Agent Queries"
-status: proposed
-owners: ["@kadraman"]
-created: 2026-12-25
-updated: 2026-12-25
-issue: "TBD"
-scope: "mcp|agents|cli"
+id: 12
+slug: "mcp-server"
+status: draft
+authors: ["@kadraman"]
+created: "2026-12-25"
+updated: "2026-12-26"
+issue: "https://github.com/kadraman/codefence-ai/issues/2"
+area: mcp
 ---
 
 ## Summary

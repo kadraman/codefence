@@ -1,0 +1,71 @@
+name: Specification
+description: Start or attach an engineering specification (scanner behavior, CLI contract, output format)
+title: "[Spec]: "
+labels:
+  - spec
+  - needs-spec
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this when the change is already an engineering spec, not a vague product idea.
+        Process: [specs/README.md](https://github.com/kadraman/codefence-ai/blob/main/specs/README.md). Index: [specs/STATUS.md](https://github.com/kadraman/codefence-ai/blob/main/specs/STATUS.md).
+
+  - type: input
+    id: slug
+    attributes:
+      label: Feature slug
+      description: kebab-case folder name (without NNN- prefix)
+      placeholder: mcp-server
+    validations:
+      required: true
+
+  - type: input
+    id: related_issue
+    attributes:
+      label: Related feature or bug issue
+      description: GitHub issue URL, if any
+      placeholder: https://github.com/kadraman/codefence-ai/issues/N
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - cli
+        - config
+        - findings
+        - output
+        - scan
+        - secrets
+        - secure-coding
+        - deps
+        - hooks
+        - install
+        - mcp
+        - docs
+        - testing
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and requirements
+      description: What and why. MUST requirements. No implementation detail.
+    validations:
+      required: true
+
+  - type: textarea
+    id: nongoals
+    attributes:
+      label: Non-goals
+    validations:
+      required: true
+
+  - type: textarea
+    id: security
+    attributes:
+      label: Security considerations
+      description: False positive/negative risk, secret handling, path confinement. Optional if none.

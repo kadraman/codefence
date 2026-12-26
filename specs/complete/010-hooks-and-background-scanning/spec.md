@@ -1,11 +1,13 @@
 ---
 title: "Hooks and Background Scanning"
-status: implemented
-owners: ["@kadraman"]
-created: 2026-12-25
-updated: 2026-12-25
-issue: "TBD"
-scope: "hooks"
+id: 10
+slug: "hooks-and-background-scanning"
+status: complete
+authors: ["@kadraman"]
+created: "2026-12-25"
+updated: "2026-12-26"
+issue: _none_
+area: hooks
 ---
 
 ## Summary

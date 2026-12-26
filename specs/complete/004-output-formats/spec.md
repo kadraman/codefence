@@ -1,11 +1,13 @@
 ---
 title: "Output Formats"
-status: implemented
-owners: ["@kadraman"]
-created: 2026-12-25
-updated: 2026-12-25
-issue: "TBD"
-scope: "scan|output|cli"
+id: 4
+slug: "output-formats"
+status: complete
+authors: ["@kadraman"]
+created: "2026-12-25"
+updated: "2026-12-26"
+issue: _none_
+area: output
 ---
 
 ## Summary

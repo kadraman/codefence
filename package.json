@@ -29,7 +29,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kadraman/codefence.git"
+    "url": "git+https://github.com/kadraman/codefence-ai.git"
   },
   "keywords": [
     "codefence",
@@ -43,9 +43,9 @@
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/kadraman/codefence/issues"
+    "url": "https://github.com/kadraman/codefence-ai/issues"
   },
-  "homepage": "https://github.com/kadraman/codefence#readme",
+  "homepage": "https://github.com/kadraman/codefence-ai#readme",
   "engines": {
     "node": ">=18"
   },

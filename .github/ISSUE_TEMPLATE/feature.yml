@@ -3,6 +3,7 @@ description: Request a new feature or improvement
 title: "[Feature]: "
 labels:
   - enhancement
+  - needs triage
 
 body:
   - type: textarea

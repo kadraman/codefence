@@ -1,11 +1,13 @@
 ---
 title: "Lockfile-Aware Dependency Extraction"
-status: shipped
-owners: ["@kadraman"]
-created: 2026-05-27
-updated: 2026-05-27
-issue: "TBD"
-scope: "scan|deps|docs"
+id: 13
+slug: "lockfile-aware-dependency-extraction"
+status: complete
+authors: ["@kadraman"]
+created: "2026-05-27"
+updated: "2026-12-26"
+issue: _none_
+area: deps
 ---
 
 ## Summary
@@ -40,7 +42,7 @@ When the `deps` aspect runs, for each dependency manifest in scan scope:
 
 Out of scope for this feature (documented under [Future Enhancements](#future-enhancements)):
 
-- Non-npm lockfiles (`poetry.lock`, `Gemfile.lock`, `go.sum`, etc.) — see [multi-ecosystem-manifest-extraction.md](./multi-ecosystem-manifest-extraction.md)
+- Non-npm lockfiles (`poetry.lock`, `Gemfile.lock`, `go.sum`, etc.) — see [multi-ecosystem-manifest-extraction.md](../008-multi-ecosystem-manifest-extraction/spec.md)
 - Full semver range resolution without a lockfile
 - Workspace-aware “only changed packages in lockfile diff” optimization
 
@@ -161,7 +163,7 @@ version: 4.17.20
 5. **Wire `extractDependenciesForManifest`** — Branch on basename; implement package-root merge when collecting in `deps.ts` `collectDependencies` (detect sibling lockfile next to `package.json`).
 6. **Warnings** — Unsupported lockfile version: single-line human message, no stack trace in default output.
 7. **Fixtures and tests** — Golden coordinates for each format; regression test that ranged `package.json` + lockfile yields lockfile versions.
-8. **Docs** — README + this doc status; cross-link from `docs/features/vulnerable-dependency-scanning-osv.md` future enhancements.
+8. **Docs** — README + this doc status; cross-link from `specs/features/009-vulnerable-dependency-scanning-osv/spec.md` future enhancements.
 
 ### Backward Compatibility
 
@@ -260,7 +262,7 @@ npm run codefence
 
 ## References
 
-1. [Vulnerable Dependency Scanning With OSV](../vulnerable-dependency-scanning-osv.md) — provider, cache, CLI, manifest triggers
+1. [Vulnerable Dependency Scanning With OSV](../../features/009-vulnerable-dependency-scanning-osv/spec.md) — provider, cache, CLI, manifest triggers
 2. `src/scan/deps/extract.ts` — manifest dispatch; lockfile parsers under `src/scan/deps/extract/`
 3. `src/manifests.ts` — `dependencyManifestNames` including lockfile basenames
 4. [OSV npm ecosystem](https://google.github.io/osv.dev/) — `package.ecosystem: "npm"`
@@ -272,4 +274,4 @@ npm run codefence
 
 - This feature deliberately stays in the **extraction** layer; it does not replace manifest change detection already implemented for the `deps` aspect.
 - Parser maintenance is the main long-term cost; keep parsers small, test-heavy, and isolated per format.
-- OSV feature doc cross-links here and marks npm lockfile extraction as shipped (see [vulnerable-dependency-scanning-osv.md](../vulnerable-dependency-scanning-osv.md)).
+- OSV feature doc cross-links here and marks npm lockfile extraction as shipped (see [vulnerable-dependency-scanning-osv.md](../../features/009-vulnerable-dependency-scanning-osv/spec.md)).

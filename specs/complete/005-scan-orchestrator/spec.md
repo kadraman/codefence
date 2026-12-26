@@ -1,11 +1,13 @@
 ---
 title: "Scan Orchestrator"
-status: implemented
-owners: ["@kadraman"]
-created: 2026-12-25
-updated: 2026-12-25
-issue: "TBD"
-scope: "scan|architecture"
+id: 5
+slug: "scan-orchestrator"
+status: complete
+authors: ["@kadraman"]
+created: "2026-12-25"
+updated: "2026-12-26"
+issue: _none_
+area: scan
 ---
 
 ## Summary
