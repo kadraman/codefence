@@ -11,10 +11,10 @@ import { scanFiles } from "../src/scanner";
 
 const RULE_PATTERN_LINE = "    pattern-regex: 'AccountKey=[A-Za-z0-9+/=]{20,}'";
 
-async function findingsFor(content: string) {
+async function findingsFor(fileName: string, content: string) {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "codefence-entropy-rulefile-"));
   try {
-    const file = path.join(tmpDir, "builtin.yml");
+    const file = path.join(tmpDir, fileName);
     fs.writeFileSync(file, content, "utf8");
     return await scanFiles([file]);
   } finally {
@@ -23,7 +23,7 @@ async function findingsFor(content: string) {
 }
 
 test("high-entropy rule pattern values are not flagged as secrets", async () => {
-  const findings = await findingsFor(["rules:", "  - id: secret-example", RULE_PATTERN_LINE, ""].join("\n"));
+  const findings = await findingsFor("builtin.yml", ["rules:", "  - id: secret-example", RULE_PATTERN_LINE, ""].join("\n"));
   const entropy = findings.filter((f) => f.ruleId === "secret-high-entropy");
   assert.deepEqual(entropy, []);
 });
@@ -33,9 +33,24 @@ test("real credentials in a rule file are still detected by the entropy heuristi
   // Built by concatenation so no literal high-entropy string sits in source.
   const secretValue = "Zx9Qw8" + "Er7Ty6" + "Ui5Op4" + "As3Df2" + "Gh1Jk0" + "Lz9Qw8";
   const content = ["rules:", "  - id: secret-example", RULE_PATTERN_LINE, `session = "${secretValue}"`, ""].join("\n");
-  const findings = await findingsFor(content);
+  const findings = await findingsFor("builtin.yml", content);
   assert.ok(
     findings.some((f) => f.ruleId === "secret-high-entropy"),
     `expected entropy finding, got ${findings.map((f) => f.ruleId)}`
+  );
+});
+
+test("high-entropy literal assigned to pattern outside a rule definition is detected", async () => {
+  // Built by concatenation so no literal high-entropy string sits in source.
+  const secretValue = "Zx9Qw8" + "Er7Ty6" + "Ui5Op4" + "As3Df2" + "Gh1Jk0" + "Lz9Qw8";
+  const ts = await findingsFor("app.ts", `const pattern = "${secretValue}";\n`);
+  assert.ok(
+    ts.some((f) => f.ruleId === "secret-high-entropy"),
+    `expected entropy finding in app.ts, got ${ts.map((f) => f.ruleId)}`
+  );
+  const yaml = await findingsFor("config.yml", `pattern: "${secretValue}"\n`);
+  assert.ok(
+    yaml.some((f) => f.ruleId === "secret-high-entropy"),
+    `expected entropy finding in config.yml, got ${yaml.map((f) => f.ruleId)}`
   );
 });

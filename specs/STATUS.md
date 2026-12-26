@@ -1,9 +1,10 @@
 # Specification status index
 
-Assign the next feature id as **024** (one past the highest id below). Process: [README.md](README.md).
+Assign the next feature id as **025** (one past the highest id below). Process: [README.md](README.md).
 
 ## Active (`specs/features/`)
 
+- **024** `charset-aware-entropy` (normalize Shannon entropy by detected candidate charset to the base64 scale so hex/base32 secrets are detectable at the default threshold 4.2; `--secret-entropy-mode normalized|absolute` with `normalized` default; pattern-key exclusions scoped to recognized rule-definition files) — draft — secrets — issue: https://github.com/kadraman/codefence/issues/20 — [specs/features/024-charset-aware-entropy/](specs/features/024-charset-aware-entropy/)
 - **023** `ai-assistant-targets-v2` (extend `codefence install` beyond spec 011: name Mistral Vibe/Codex via the root `AGENTS.md` target in docs, add marker-based `.windsurf/rules/`, `.clinerules/`, `.roo/rules/` targets) — draft — install — issue: https://github.com/kadraman/codefence/issues/17 — [specs/features/023-ai-assistant-targets-v2/](specs/features/023-ai-assistant-targets-v2/)
 - **022** `cli-ux-simplification` (grouped `--help`, `--json` alias, JSON Schema for `codefence-config.yml`, `codefence doctor` printing effective config with sources; no flags removed) — draft — cli — issue: https://github.com/kadraman/codefence/issues/16 — [specs/features/022-cli-ux-simplification/](specs/features/022-cli-ux-simplification/)
 - **021** `offline-mode` (`--offline` fail-fast mode, `file://` OSV snapshot provider, `codefence deps update-snapshot` with sha256 manifest, bundled-only secret rules) — draft — deps — issue: https://github.com/kadraman/codefence/issues/15 — [specs/features/021-offline-mode/](specs/features/021-offline-mode/)
