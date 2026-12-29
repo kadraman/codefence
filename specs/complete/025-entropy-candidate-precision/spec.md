@@ -2,7 +2,7 @@
 title: "Entropy Candidate Precision"
 id: 25
 slug: "entropy-candidate-precision"
-status: in-progress
+status: complete
 authors: ["@kadraman"]
 created: "2026-12-29"
 updated: "2026-12-29"
@@ -70,6 +70,15 @@ The npm 0.3.0 release notes must document this change alongside the rule-pack pi
 - Existing URL userinfo/query/fragment controls in `tests/secretEngine.entropyLockfile.test.ts` still pass.
 - A password-like value containing spaces is still detected by `secret-password-assignment`, with no generic entropy finding required.
 - `npm test`, `npm run lint`, and `npm run codefence` pass.
+
+## Implementation Checklist
+
+- [x] Token-only candidate guard implemented only for generic `secret-high-entropy` detection
+- [x] YAML, CSS, math-expression, and JSX regressions from issues #22/#23 added in `tests/secretEngine.entropyPrecision.test.ts`
+- [x] Positive controls verify token-like entropy detection and specific password-rule detection for values containing spaces
+- [x] Existing tests remain unchanged; 207 tests, lint, self-scan, and explicit changed-file scans pass on 2026-12-29
+- [x] README behavior documentation and `CHANGELOG.md` npm 0.3.0 migration notes updated
+- [x] CLI/environment/config migration tests and published-artifact release smoke coverage added
 
 ## References
 

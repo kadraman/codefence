@@ -1,4 +1,4 @@
-# Automated npm release for tagged versions (issue #18).
+# Automated npm release for tagged versions.
 #
 # Uses npm trusted publishing (OIDC) — NO NPM_TOKEN secret is needed or wanted:
 # the npmjs package "codefence" must have a trusted publisher configured for
@@ -92,6 +92,17 @@ jobs:
           done
           echo 'const ok = 1;' > smoke.ts
           npx --no-install codefence scan --paths smoke.ts
+          npx --no-install codefence scan --paths smoke.ts --secret-default-rules-version 1.0.0
+          for RETIRED in 2026-05-25 2026-12-26; do
+            LOG="retired-${RETIRED}.log"
+            if npx --no-install codefence scan --paths smoke.ts --secret-default-rules-version "$RETIRED" >"$LOG" 2>&1; then
+              echo "retired rule-pack version $RETIRED was unexpectedly accepted"
+              exit 1
+            fi
+            grep -F "Unsupported built-in secret rule version: $RETIRED" "$LOG"
+            grep -F "supported: 1.0.0" "$LOG"
+            grep -F "remove the version pin to use the latest rule pack" "$LOG"
+          done
           npx --no-install codefence version | grep -F "${GITHUB_REF_NAME#v}"
 
       - name: Create GitHub Release with checksums
@@ -99,7 +110,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="${GITHUB_REF_NAME}"
-          NOTES="Automated release of \`codefence\` ${TAG} to npm with provenance (npm trusted publishing, OIDC). See issue #18."
+          NOTES="Automated release of \`codefence\` ${TAG} to npm with provenance (npm trusted publishing, OIDC). See CHANGELOG.md for migration notes."
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" release-assets/SHA256SUMS --clobber
           else

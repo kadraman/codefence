@@ -150,14 +150,18 @@ npm login
 npm publish --access public
 ```
 
-**Subsequent releases — automated via tag push (issue #18)**
+**Subsequent releases — automated via tag push**
+
+Update `CHANGELOG.md` and choose the appropriate version command: `patch` for compatible fixes, `minor` for features and breaking changes while on 0.x, or `major` for breaking changes after 1.0.0.
 
 ```bash
-npm version minor        # or patch; creates the commit + vX.Y.Z tag
+npm version minor        # features / breaking changes while on 0.x; creates commit + tag
+# npm version patch      # compatible fixes
+# npm version major      # breaking changes after 1.0.0
 git push origin main --tags   # the tag push triggers .github/workflows/release.yaml
 ```
 
-`.github/workflows/release.yaml` runs lint + tests, verifies the tag matches `package.json`, then publishes with `npm publish --provenance --access public` using **npm trusted publishing (OIDC)** — no `NPM_TOKEN` secret — smoke-tests the just-published package from the registry (fresh `npm install codefence@$TAG` + `codefence scan` in a temp dir), and creates the GitHub Release for the tag with `SHA256SUMS`. Provenance attestations are generated automatically with trusted publishing.
+`.github/workflows/release.yaml` runs lint + tests, verifies the tag matches `package.json`, then publishes with `npm publish --provenance --access public` using **npm trusted publishing (OIDC)** — no `NPM_TOKEN` secret. It smoke-tests the published package from the registry, including the default rule pack, the explicit `1.0.0` pin, and rejection of both retired date pins with migration guidance, then creates the GitHub Release with `SHA256SUMS`. Provenance attestations are generated automatically with trusted publishing.
 
 **Dogfooding rule:** this repo keeps `codefence` itself in `devDependencies` so CI installs the published package. The pin must always point at an **already-published** version — the release workflow runs `npm ci` before publishing — so bump it to the just-released version in a follow-up PR *after* the release, never inside the release commit.
 
@@ -178,8 +182,8 @@ git push origin main --tags   # the tag push triggers .github/workflows/release.
 
 - Verify at <https://www.npmjs.com/package/codefence> (provenance badge on the version)
 - `npm view codefence versions` and `npm audit signatures codefence`
-- The workflow creates the GitHub Release for the tag with `SHA256SUMS`; edit the notes if needed
-- Consumers pin: `"codefence": "^0.1.0"`
+- The workflow creates the GitHub Release for the tag with `SHA256SUMS`; edit the notes using `CHANGELOG.md` so breaking changes and migration steps are prominent
+- Consumers pin: `"codefence": "^0.3.0"`
 
 ### Consumer install
 
