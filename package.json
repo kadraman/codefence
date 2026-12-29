@@ -52,7 +52,7 @@
   },
   "devDependencies": {
     "@types/node": "^25.9.1",
-    "codefence": "^0.2.0",
+    "codefence": "^0.3.0",
     "typescript": "^6.0.3"
   },
   "bin": {
