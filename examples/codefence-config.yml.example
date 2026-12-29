@@ -39,6 +39,8 @@ secret:
   # Env override: CODEFENCE_SECRET_DEFAULT_RULES (on|off or boolean-ish values)
   default_rules: on
   # Env override: CODEFENCE_SECRET_DEFAULT_RULES_VERSION
+  # Independent rule-pack semver; current: 1.0.0. Null uses the latest.
+  # Date-based pins (2026-05-25, 2026-12-26) are retired and rejected.
   default_rules_version: null
   # Env override: CODEFENCE_SECRET_RULES_UPDATE_URL
   rules_update_url: null
