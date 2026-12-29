@@ -4,7 +4,7 @@
 
 ### Prerequisites
 
-- Node.js 18 or newer
+- Node.js 18.17 or newer
 - Git
 
 ### Clone and install
@@ -23,6 +23,7 @@ npm install
 | ------- | ------- |
 | `npm run build` | Compile `src/` → `dist/` |
 | `npm test` | Build and run unit tests |
+| `npm run test:docs` | Validate documentation, links, examples, and the packed quickstart |
 | `npm run lint` | Typecheck without emitting files |
 | `npm run codefence` | Build, then `codefence scan --staged` (this repo) |
 | `npm run install:hooks` | Install Git pre-commit + IDE hook configs in this repo |
@@ -39,21 +40,33 @@ src/              TypeScript source
   rules/          Rule implementations (secrets and dependency vulnerability checks)
 dist/             Compiled output (gitignored; included in npm tarball; `npm run clean`)
 tests/            Node test runner tests
+docs/             Consumer guides and reference documentation
 examples/         Sample hooks and vulnerable fixtures for consumer repos
 templates/ai/     AI assistant instruction templates
 .cursor/          Installed Cursor rule (from templates)
 .claude/          Claude Code instructions template
 .github/          GitHub Copilot instructions template
 hooks/            Git pre-commit + IDE background-scan scripts
+scripts/          Install helpers and documentation validation
 .codefence/       Local cache and debounce state (gitignored)
 ```
+
+### Documentation
+
+- Keep `README.md` as a short consumer quickstart.
+- Put task-oriented consumer guides and reference material in `docs/`, indexed by `docs/README.md`.
+- Keep maintainer development and release instructions in this file.
+- Keep authoritative behavior proposals and shipped behavior contracts in `specs/`; do not document draft features as available.
+- Distinguish the npm package version from the independent secret rule-pack version.
+
+Run `npm run test:docs` after documentation changes. It checks relative links, documented CLI flags, YAML examples, version consistency, and a packed-package quickstart in a temporary consumer project.
 
 ### Adding a scan aspect
 
 1. Add an id to `ASPECT_IDS` in `src/scan/types.ts`.
 2. Implement `ScanAspect` in `src/scan/aspects/`.
 3. Register it in `ASPECT_REGISTRY` in `src/scan/runner.ts`.
-4. Document CLI/env options in `printScanHelp()` and README.
+4. Document CLI/env options in `printScanHelp()` and the relevant guides in `docs/`.
 
 ### Testing changes locally in another project
 
@@ -86,9 +99,10 @@ npx --package=file:/path/to/codefence codefence scan --staged
 ### Pull requests
 
 1. Branch from `main`.
-2. Run `npm test` and `npm run codefence` before opening the PR.
-3. Update README / CONTRIBUTING if behavior or CLI flags change.
-4. Keep scans local/embedded; external security CLIs belong in separate CI pipelines, not in this package.
+2. Run `npm test`, `npm run lint`, and `npm run codefence` before opening the PR.
+3. Run `npm run test:docs` when documentation, examples, or package metadata change.
+4. Update the relevant consumer guides and `CONTRIBUTING.md` if behavior, CLI flags, or maintainer processes change.
+5. Keep scans local/embedded; external security CLIs belong in separate CI pipelines, not in this package.
 
 ---
 
@@ -122,22 +136,24 @@ Bump `version` in `package.json` before each release.
 npm ci
 npm test
 npm run lint
+npm run test:docs
 npm pack --dry-run
 ```
 
-Confirm the tarball contains `dist/`, `hooks/`, `templates/`, `README.md`, and `LICENSE`. `prepack` runs `npm run build` so `dist/` is current.
+Confirm the tarball contains `dist/`, `rules/`, `hooks/`, `templates/`, `README.md`, `CHANGELOG.md`, and `LICENSE`. `prepack` runs `npm run build` so `dist/` is current.
 
 Optional smoke test:
 
 ```bash
 npm pack
-mkdir /tmp/codefence-test && cd /tmp/codefence-test
+mkdir -p /tmp/codefence-test
+cd /tmp/codefence-test
 npm init -y
-npm install /path/to/codefence/codefence-1.0.0.tgz
+npm install /path/to/codefence/codefence-*.tgz
 npx codefence scan --help
 ```
 
-Note: `npm pack` produces a tarball named like `codefence-1.0.0.tgz`.
+The wildcard must expand to exactly one tarball. Remove older tarballs first or pass the exact filename; `npm pack` names the artifact `codefence-<package-version>.tgz`.
 
 ### Publish to npmjs.com
 
@@ -161,7 +177,7 @@ npm version minor        # features / breaking changes while on 0.x; creates com
 git push origin main --tags   # the tag push triggers .github/workflows/release.yaml
 ```
 
-`.github/workflows/release.yaml` runs lint + tests, verifies the tag matches `package.json`, then publishes with `npm publish --provenance --access public` using **npm trusted publishing (OIDC)** — no `NPM_TOKEN` secret. It smoke-tests the published package from the registry, including the default rule pack, the explicit `1.0.0` pin, and rejection of both retired date pins with migration guidance. Registry `ETARGET` responses are retried up to 20 times with a fresh npm cache per attempt; other installation errors fail immediately. The workflow then creates the GitHub Release with `SHA256SUMS`. Provenance attestations are generated automatically with trusted publishing.
+`.github/workflows/release.yaml` runs lint + tests, verifies the tag matches `package.json`, then publishes with `npm publish --provenance --access public` using **npm trusted publishing (OIDC)** — no `NPM_TOKEN` secret. It smoke-tests the published package from the registry, including the default rule pack, an explicit semantic rule-pack pin, and rejection of both retired date pins with migration guidance. Registry `ETARGET` responses are retried up to 20 times with a fresh npm cache per attempt; other installation errors fail immediately. The workflow then creates the GitHub Release with `SHA256SUMS`. Provenance attestations are generated automatically with trusted publishing.
 
 **Dogfooding rule:** this repo keeps `codefence` itself in `devDependencies` so CI installs the published package. The pin must always point at an **already-published** version — the release workflow runs `npm ci` before publishing — so bump it to the just-released version in a follow-up PR *after* the release, never inside the release commit.
 
@@ -183,7 +199,7 @@ git push origin main --tags   # the tag push triggers .github/workflows/release.
 - Verify at <https://www.npmjs.com/package/codefence> (provenance badge on the version)
 - `npm view codefence versions` and `npm audit signatures codefence`
 - The workflow creates the GitHub Release for the tag with `SHA256SUMS`; edit the notes using `CHANGELOG.md` so breaking changes and migration steps are prominent
-- Consumers pin: `"codefence": "^0.3.0"`
+- Consumers should pin the newly published npm package version in `devDependencies`.
 
 ### Consumer install
 

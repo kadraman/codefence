@@ -16,6 +16,7 @@
   ],
   "scripts": {
     "test": "npm run build && node --test dist/tests/*.test.js",
+    "test:docs": "npm run build && node scripts/validate-documentation.mjs",
     "build": "tsc -p tsconfig.json",
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
     "prepare": "npm run build",
