@@ -56,6 +56,11 @@ function isBenignAssignmentValue(value: string): boolean {
   return BENIGN_VALUE_PATTERNS.some((pattern) => pattern.test(value));
 }
 
+/** Generic entropy targets token-like credentials, not prose or expressions. */
+function isTokenLikeEntropyCandidate(value: string): boolean {
+  return !/\s/.test(value);
+}
+
 function shannonEntropy(input: string): number {
   const counts = new Map<string, number>();
   for (const char of input) {
@@ -102,6 +107,9 @@ export function findEntropySecrets(
         continue;
       }
       if (isBenignAssignmentValue(value)) {
+        continue;
+      }
+      if (!isTokenLikeEntropyCandidate(value)) {
         continue;
       }
 

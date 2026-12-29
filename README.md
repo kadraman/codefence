@@ -225,6 +225,8 @@ Built-in secret scanning now combines:
 - entropy-based detection for unknown secret formats
 - deduplicated findings with confidence and evidence summaries
 
+Generic `secret-high-entropy` detection evaluates only token-like assignment values without whitespace. Natural-language prose, CSS declarations, math expressions, and similar values are not generic entropy candidates. Specific YAML rules are unchanged, including password-assignment detection for values containing spaces.
+
 Built-in rule packs use semantic versions independent of the npm package version:
 
 - **Major:** breaking rule removals/renames or detection/severity contract changes
