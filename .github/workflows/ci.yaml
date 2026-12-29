@@ -1,4 +1,4 @@
-# CI build: install, lint, build, and test on every push to main and every PR.
+# CI build: install, lint, build, test, and validate documentation on every push to main and every PR.
 # Node matrix covers the declared minimum (>=18) and the current LTS lines.
 
 name: CI
@@ -38,3 +38,20 @@ jobs:
 
       - name: Test
         run: npm test
+
+  documentation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate documentation and packed quickstart
+        run: npm run test:docs

@@ -5,7 +5,9 @@ Codefence dependency scanning has two layers:
 1. **Trigger** — Changing the file (or including it via `--deps-scope tree`) can auto-run the `deps` aspect and OSV lookup when versions are extracted.
 2. **Extraction** — The scanner produces `(ecosystem, name, version)` coordinates for the OSV batch API.
 
-Implementation source of truth: [`src/manifests.ts`](../src/manifests.ts) (triggers) and [`src/scan/deps/extract.ts`](../src/scan/deps/extract.ts) (extraction dispatch). This page is the user-facing summary; design details live in the linked feature specs.
+For scan commands, providers, and cache controls, see [Dependency scanning](dependency-scanning.md) and [CLI reference](cli-reference.md). This page is the user-facing support matrix.
+
+Contributor source of truth: [`src/manifests.ts`](../src/manifests.ts) (triggers) and [`src/scan/deps/extract.ts`](../src/scan/deps/extract.ts) (extraction dispatch). Design details live in the linked feature specs.
 
 ## Summary by ecosystem
 
@@ -21,7 +23,7 @@ Implementation source of truth: [`src/manifests.ts`](../src/manifests.ts) (trigg
 | .NET (NuGet) | `NuGet` | Yes | **Shipped** (`*.csproj`, `packages.config`, `*.sln` → `.csproj`, `packages.lock.json`) | Lockfile preferred over sibling `.csproj` |
 | Swift | `SwiftURL` | Yes | **Shipped** (`Package.swift`, `Package.resolved`) | `.exact` / `exact:` pins; normalized Git URL names; lockfile preferred |
 
-Provider, cache, and CLI behavior: [vulnerable-dependency-scanning-osv.md](../specs/features/009-vulnerable-dependency-scanning-osv/spec.md).
+Provider, cache, and CLI behavior: [Dependency scanning](dependency-scanning.md) and [CLI reference](cli-reference.md).
 
 ## npm (shipped)
 
@@ -135,12 +137,17 @@ When an extractor exists but only ranged/unpinned entries are in scope:
 
 Delivery order and OSV ecosystem strings: [multi-ecosystem-manifest-extraction.md](../specs/complete/008-multi-ecosystem-manifest-extraction/spec.md).
 
-## Related documentation
+## Related consumer documentation
 
-| Document | Purpose |
-| -------- | ------- |
-| [lockfile-aware-dependency-extraction.md](../specs/complete/013-lockfile-aware-dependency-extraction/spec.md) | npm lockfile parsers (shipped) |
-| [multi-ecosystem-manifest-extraction.md](../specs/complete/008-multi-ecosystem-manifest-extraction/spec.md) | Non-npm parsers (implemented; BOM/property resolution deferred to [#4](https://github.com/kadraman/codefence/issues/4)) |
-| [vulnerable-dependency-scanning-osv.md](../specs/features/009-vulnerable-dependency-scanning-osv/spec.md) | OSV provider, cache, CLI, `--deps-scope tree` |
+- [Dependency scanning](dependency-scanning.md) — scope, providers, and cache controls
+- [CLI reference](cli-reference.md) — dependency flags and output
+- [Configuration](configuration.md#deps) — repository and environment settings
+- [Troubleshooting](troubleshooting.md) — extraction and provider errors
+
+## Contributor references
+
+- [Lockfile-aware dependency extraction](../specs/complete/013-lockfile-aware-dependency-extraction/spec.md) — npm lockfile parsers
+- [Multi-ecosystem manifest extraction](../specs/complete/008-multi-ecosystem-manifest-extraction/spec.md) — non-npm parsers
+- [Vulnerable dependency scanning with OSV](../specs/features/009-vulnerable-dependency-scanning-osv/spec.md) — provider design and remaining work
 
 When adding a parser, update this matrix, the relevant feature spec checklist, and [`src/scan/deps/extract.ts`](../src/scan/deps/extract.ts) in the same change.
