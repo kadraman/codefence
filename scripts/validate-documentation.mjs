@@ -17,8 +17,17 @@ const builtinBundle = parseYaml(
   fs.readFileSync(path.join(root, "rules", "secret", "builtin.yml"), "utf8")
 );
 const ruleCount = builtinBundle.rules.length;
-const npmCommand = process.platform === "win32" ? "npm.cmd" : "npm";
-const npxCommand = process.platform === "win32" ? "npx.cmd" : "npx";
+const npmExecPath = process.env.npm_execpath ? path.resolve(process.env.npm_execpath) : "";
+const npxExecPath = npmExecPath ? path.join(path.dirname(npmExecPath), "npx-cli.js") : "";
+if (!npmExecPath || !fs.existsSync(npmExecPath)) {
+  throw new Error("npm_execpath is unavailable; run the validator with npm run test:docs");
+}
+if (!npxExecPath || !fs.existsSync(npxExecPath)) {
+  throw new Error(`Unable to locate npx-cli.js next to npm_execpath: ${npmExecPath}`);
+}
+// Launch JavaScript entry points directly instead of relying on platform command shims or a shell.
+const npmCommand = [process.execPath, npmExecPath];
+const npxCommand = [process.execPath, npxExecPath];
 
 function check(condition, message) {
   if (!condition) {
@@ -45,7 +54,9 @@ function markdownFilesUnder(relativeDirectory) {
 }
 
 function run(command, args, cwd) {
-  const result = spawnSync(command, args, {
+  const [executable, ...prefixArgs] = Array.isArray(command) ? command : [command];
+  const commandArgs = [...prefixArgs, ...args];
+  const result = spawnSync(executable, commandArgs, {
     cwd,
     encoding: "utf8",
     env: { ...process.env, NO_COLOR: "1" },
@@ -56,7 +67,7 @@ function run(command, args, cwd) {
   }
   if (result.status !== 0) {
     throw new Error(
-      `Command failed (${result.status}): ${command} ${args.join(" ")}\n${result.stdout}\n${result.stderr}`
+      `Command failed (${result.status}): ${executable} ${commandArgs.join(" ")}\n${result.stdout}\n${result.stderr}`
     );
   }
   return result;
