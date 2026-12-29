@@ -18,7 +18,7 @@ related:
 
 Expand `rules/secret/builtin.yml` from 8 to 22 rules with high-signal, low-false-positive rules for the most common credential types, shipped through semantic rule-pack versioning.
 
-**Implementation status (2026-12-29):** complete. The current `1.0.0` rule pack contains 22 rules and is the only accepted built-in version. The date-based `2026-05-25` and `2026-12-26` pins are retired and rejected with migration guidance; no historical snapshots or aliases are shipped. This semantic-version and retired-pin policy is introduced after v0.2.0.
+**Implementation status (2026-12-29):** complete. The current `1.0.0` rule pack contains 22 rules and is the only accepted built-in version. The date-based `2026-05-25` and `2026-12-26` pins are retired and rejected with migration guidance; no historical snapshots or aliases are shipped. This semantic-version and retired-pin policy is introduced after v0.2.0 for npm 0.3.0.
 
 ## Problem Statement
 
@@ -95,7 +95,7 @@ Rules must not log matched secret values — findings keep redaction behavior of
 - [x] Fixtures + engine tests for each rule — runtime-generated positive and near-miss fixtures in `tests/secretEngine.builtinCloudRules.test.ts` and `tests/secretEngine.builtinProviderRules.test.ts`
 - [x] Semantic version assigned; retired pins rejected — `1.0.0` is the only accepted built-in version, with tests for the default, explicit semantic pin, both retired dates, and unknown versions
 - [x] Zero FPs on examples/ and tests/fixtures/ — explicit 2026-12-29 scan found zero findings from the 14 new provider rules across `examples/` and `tests/`
-- [x] `npm test` and `npm run codefence` pass — 199 tests, lint, and self-scan passed on 2026-12-29
+- [x] `npm test` and `npm run codefence` pass — 207 tests, lint, and self-scan passed on 2026-12-29
 - [x] Docs updated — `README.md` and `examples/codefence-config.yml.example` document semantic versioning, the current pin, and retired date pins
 
 ## Future Enhancements

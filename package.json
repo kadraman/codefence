@@ -1,6 +1,6 @@
 {
   "name": "codefence",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Codefence: security guardrails for AI-assisted coding",
   "main": "dist/src/index.js",
   "files": [
@@ -11,6 +11,7 @@
     "scripts/install-ai-rules.sh",
     "scripts/install-ai-rules.ps1",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "scripts": {
