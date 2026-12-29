@@ -30,7 +30,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     environment: release   # must match the npm trusted-publisher environment
     steps:
       - uses: actions/checkout@v4
@@ -78,16 +78,31 @@ jobs:
           SMOKE="$(mktemp -d)"
           cd "$SMOKE"
           npm init -y >/dev/null
-          # registry propagation can take a few minutes — retry
-          for i in $(seq 1 10); do
-            if npm install "codefence@${GITHUB_REF_NAME#v}" --no-audit --no-fund; then
+          VERSION="${GITHUB_REF_NAME#v}"
+          ATTEMPTS=20
+          # npm can finish publishing before the registry serves the new tarball.
+          # Retry ETARGET with a fresh cache; fail immediately on other errors.
+          for i in $(seq 1 "$ATTEMPTS"); do
+            LOG="$SMOKE/install-$i.log"
+            CACHE_DIR="$SMOKE/npm-cache-$i"
+            if npm install "codefence@$VERSION" \
+              --registry=https://registry.npmjs.org \
+              --cache "$CACHE_DIR" \
+              --fetch-retries=0 \
+              --no-audit --no-fund >"$LOG" 2>&1; then
+              cat "$LOG"
               break
             fi
-            if [ "$i" = "10" ]; then
-              echo "codefence@${GITHUB_REF_NAME#v} never became installable"
+            cat "$LOG"
+            if ! grep -q 'ETARGET' "$LOG"; then
+              echo "npm install failed for a reason other than registry availability"
               exit 1
             fi
-            echo "not on the registry yet (attempt $i/10), waiting 30s"
+            if [ "$i" = "$ATTEMPTS" ]; then
+              echo "codefence@$VERSION never became installable after $ATTEMPTS attempts"
+              exit 1
+            fi
+            echo "registry not ready (attempt $i/$ATTEMPTS), waiting 30s"
             sleep 30
           done
           echo 'const ok = 1;' > smoke.ts
@@ -103,7 +118,7 @@ jobs:
             grep -F "supported: 1.0.0" "$LOG"
             grep -F "remove the version pin to use the latest rule pack" "$LOG"
           done
-          npx --no-install codefence version | grep -F "${GITHUB_REF_NAME#v}"
+          npx --no-install codefence version | grep -F "$VERSION"
 
       - name: Create GitHub Release with checksums
         env:
