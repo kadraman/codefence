@@ -220,10 +220,22 @@ Findings tables are sorted by severity (critical first). JSON output uses lowerc
 
 Built-in secret scanning now combines:
 
-- a bundled Semgrep-style YAML pack at `rules/secret/builtin.yml` (version `2026-12-26`) for common tokens and provider keys (GitHub, GitLab, Stripe, AWS, GCP, Azure, Slack, Discord, npm, PyPI, SendGrid, Twilio, JWT), private keys, password-like assignments, and URI credentials
+- a bundled Semgrep-style YAML pack at `rules/secret/builtin.yml` (rule-pack version `1.0.0`) for common tokens and provider keys (GitHub, GitLab, Stripe, AWS, GCP, Azure, Slack, Discord, npm, PyPI, SendGrid, Twilio, JWT), private keys, password-like assignments, and URI credentials
 - Semgrep-style YAML rule loading from local files or directories
 - entropy-based detection for unknown secret formats
 - deduplicated findings with confidence and evidence summaries
+
+Built-in rule packs use semantic versions independent of the npm package version:
+
+- **Major:** breaking rule removals/renames or detection/severity contract changes
+- **Minor:** new rules or non-breaking detection additions
+- **Patch:** regex, false-positive, metadata, or documentation fixes
+
+The current pack is `1.0.0` (22 rules). Date-based pins `2026-05-25` and `2026-12-26` are retired and rejected. Remove the version pin to use the latest pack, or select the current semantic version explicitly:
+
+```bash
+codefence scan --staged --secret-default-rules-version 1.0.0
+```
 
 Sample fixtures and a downloadable example rule bundle are in [`examples/`](examples/README.md).
 

@@ -59,12 +59,12 @@ export async function loadSecretRules(
   const loaded: SecretRule[] = [];
 
   if (options.defaultRules) {
-    if (
-      options.defaultRulesVersion &&
-      options.defaultRulesVersion !== BUILTIN_SECRET_RULES_VERSION
-    ) {
+    const version = options.defaultRulesVersion;
+    if (version && version !== BUILTIN_SECRET_RULES_VERSION) {
       throw new Error(
-        `Unknown built-in secret rule version: ${options.defaultRulesVersion} (available: ${BUILTIN_SECRET_RULES_VERSION})`
+        `Unsupported built-in secret rule version: ${version} ` +
+          `(supported: ${BUILTIN_SECRET_RULES_VERSION}); ` +
+          "remove the version pin to use the latest rule pack"
       );
     }
     loaded.push(...loadBuiltinSecretRules());
