@@ -1,6 +1,6 @@
 import path from "node:path";
 import { loadSecretRules } from "./ruleLoader";
-import { SecretRule, SecretScanOptions } from "./types";
+import { DEFAULT_SECRET_ENTROPY_MODE, SecretRule, SecretScanOptions } from "./types";
 
 const rulesByScan = new Map<string, Promise<SecretRule[]>>();
 
@@ -14,6 +14,7 @@ function secretScanCacheKey(workspace: string, options: SecretScanOptions): stri
     rulesRefresh: options.rulesRefresh,
     rulesCacheTtlMs: options.rulesCacheTtlMs,
     entropyThreshold: options.entropyThreshold,
+    entropyMode: options.entropyMode ?? DEFAULT_SECRET_ENTROPY_MODE,
     minLength: options.minLength,
     minConfidence: options.minConfidence
   });

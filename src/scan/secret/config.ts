@@ -1,9 +1,11 @@
 import path from "node:path";
 import { ConfidenceLevel } from "../../types";
 import {
+  DEFAULT_SECRET_ENTROPY_MODE,
   DEFAULT_SECRET_ENTROPY_THRESHOLD,
   DEFAULT_SECRET_MIN_LENGTH,
   DEFAULT_SECRET_RULES_CACHE_TTL_MS,
+  EntropyMode,
   SecretScanOptions
 } from "./types";
 
@@ -37,6 +39,17 @@ export function parseConfidenceLevel(value: string | undefined, defaultValue: Co
     return normalized;
   }
   throw new Error(`Invalid confidence level: ${value}`);
+}
+
+export function parseEntropyMode(value: string | undefined, defaultValue: EntropyMode = DEFAULT_SECRET_ENTROPY_MODE): EntropyMode {
+  if (!value) {
+    return defaultValue;
+  }
+  const normalized = value.trim().toLowerCase();
+  if (normalized === "normalized" || normalized === "absolute") {
+    return normalized;
+  }
+  throw new Error(`Invalid entropy mode: ${value}`);
 }
 
 export function confidenceWeight(value: ConfidenceLevel): number {
@@ -118,6 +131,7 @@ export function defaultSecretScanOptions(base: Partial<SecretScanOptions> = {}):
       base.entropyThreshold ?? DEFAULT_SECRET_ENTROPY_THRESHOLD,
       "Secret entropy threshold"
     ),
+    entropyMode: parseEntropyMode(envTrim("CODEFENCE_SECRET_ENTROPY_MODE"), base.entropyMode),
     minLength: parsePositiveNumber(
       envTrim("CODEFENCE_SECRET_MIN_LENGTH"),
       base.minLength ?? DEFAULT_SECRET_MIN_LENGTH,

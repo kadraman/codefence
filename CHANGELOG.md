@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Generic `secret-high-entropy` detection now scores candidates with charset-aware normalized entropy by default: the Shannon entropy of a token-like value is normalized by its detected charset (hex, base32, base62, base64, or mixed) to the base64 scale (max 6.0 bits/char), so pure-hex secrets (raw entropy maxes at 4.0) are detectable at the default `4.2` threshold (issue #20, spec 024). `--secret-entropy-mode absolute` (also `CODEFENCE_SECRET_ENTROPY_MODE` or `secret.entropy_mode` in `codefence-config.yml`) restores the previous raw bits/char scoring.
+- Generic entropy no longer flags path-only shorthand scheme values such as `github:owner/repo/path`; values containing userinfo (`@`), query (`?`), or fragment (`#`) are still evaluated (issue #30, spec 032).
+
 ## 0.3.0 - 2026-12-29
 
 ### Breaking changes

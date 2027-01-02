@@ -57,6 +57,7 @@ The `code` aspect scans source and config files by extension: `.ts`, `.tsx`, `.j
 | `--secret-rules-refresh` | Refresh a remote rule bundle before scanning |
 | `--secret-rules-cache-ttl <duration>` | Set the remote rule-bundle cache lifetime |
 | `--secret-entropy-threshold <number>` | Set the generic entropy threshold; default `4.2` |
+| `--secret-entropy-mode <mode>` | Set the entropy scoring mode: `normalized` (charset-aware, default) or `absolute` (raw Shannon bits/char) |
 | `--secret-min-length <number>` | Set the minimum entropy candidate length; default `12` |
 | `--secret-min-confidence <low\|medium\|high>` | Filter findings below the selected confidence |
 | `-h, --help` | Show scan help |

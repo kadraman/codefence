@@ -2,9 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import { AspectId, DEFAULT_ASPECTS } from "./types";
-import { parseConfidenceLevel, parseDurationMs, parsePositiveNumber } from "./secret/config";
+import { parseConfidenceLevel, parseDurationMs, parseEntropyMode, parsePositiveNumber } from "./secret/config";
 import { DEFAULT_DEPS_CACHE_TTL_MS, DEFAULT_DEPS_TIMEOUT_MS } from "./deps/types";
 import {
+  DEFAULT_SECRET_ENTROPY_MODE,
   DEFAULT_SECRET_ENTROPY_THRESHOLD,
   DEFAULT_SECRET_MIN_LENGTH,
   DEFAULT_SECRET_RULES_CACHE_TTL_MS
@@ -203,6 +204,7 @@ export function loadRepoScanDefaults(cwd: string = process.cwd()): RepoScanDefau
     rulesRefresh: false,
     rulesCacheTtlMs: DEFAULT_SECRET_RULES_CACHE_TTL_MS,
     entropyThreshold: DEFAULT_SECRET_ENTROPY_THRESHOLD,
+    entropyMode: DEFAULT_SECRET_ENTROPY_MODE,
     minLength: DEFAULT_SECRET_MIN_LENGTH,
     minConfidence: "low"
   };
@@ -287,6 +289,10 @@ export function loadRepoScanDefaults(cwd: string = process.cwd()): RepoScanDefau
         parseString(secretSource.entropy_threshold, "secret.entropy_threshold") ?? undefined,
         secretDefaults.entropyThreshold,
         "Secret entropy threshold"
+      ),
+      entropyMode: parseEntropyMode(
+        parseString(secretSource.entropy_mode, "secret.entropy_mode") ?? undefined,
+        secretDefaults.entropyMode
       ),
       minLength: parsePositiveNumber(
         parseString(secretSource.min_length, "secret.min_length") ?? undefined,

@@ -78,12 +78,17 @@ Only load rule bundles from sources you trust. A local demonstration using `http
 Generic `secret-high-entropy` detection supplements YAML rules for unknown credential formats. Defaults are:
 
 - Entropy threshold: `4.2`
+- Entropy mode: `normalized`
 - Minimum candidate length: `12`
 - Minimum confidence: `low`
 
-Tune these with `--secret-entropy-threshold`, `--secret-min-length`, and `--secret-min-confidence`, or their configuration equivalents.
+Tune these with `--secret-entropy-threshold`, `--secret-entropy-mode`, `--secret-min-length`, and `--secret-min-confidence`, or their configuration equivalents.
+
+In the default `normalized` mode, a candidate's Shannon entropy is normalized by its detected charset (hex, base32, base62, base64, or mixed) to the base64 scale (max 6.0 bits/char), so a full-entropy hex key scores 6.0 just like a full-entropy base64 token and is caught at the default `4.2` threshold. Raw Shannon entropy maxes at 4.0 for hex, which is why `--secret-entropy-mode absolute` (the previous behavior, kept for backward compatibility) cannot detect pure-hex secrets.
 
 Generic entropy evaluates only token-like assignment values without whitespace. Natural-language prose, CSS declarations, math expressions, and JSX prose are not generic candidates. Specific YAML rules are unchanged, including password-assignment detection for values containing spaces.
+
+Values that are clearly public metadata are skipped: URLs (`https://`, `ssh://`, `git+https://`, `registry+https://`) and path-only shorthand schemes such as `github:owner/repo/path`. These exclusions reject userinfo (`@`), query (`?`), and fragment (`#`), so credential-bearing URLs are still scanned.
 
 If an unknown credential format containing whitespace must be detected, define an explicit YAML rule for that format rather than relying on generic entropy.
 

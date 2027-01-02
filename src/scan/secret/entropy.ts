@@ -1,6 +1,6 @@
 import { severityFromEntropy } from "../../severity";
 import { Finding } from "../../types";
-import { SecretScanOptions } from "./types";
+import { DEFAULT_SECRET_ENTROPY_MODE, EntropyMode, SecretScanOptions } from "./types";
 
 const GENERIC_ASSIGNMENT_REGEX =
   /\b([A-Za-z_][A-Za-z0-9_-]{1,64})\b\s*[:=]\s*["']([^"'\\\n]{1,})["']/g;
@@ -49,7 +49,9 @@ const BENIGN_VALUE_PATTERNS: RegExp[] = [
   /^https?:\/\/[^?#@]+$/i,
   /^registry\+https?:\/\/[^?#@]+$/i,
   /^git\+https?:\/\/[^?#@]+$/i,
-  /^ssh:\/\/[^?#@]+$/i
+  /^ssh:\/\/[^?#@]+$/i,
+  // Path-only shorthand schemes (no //), e.g. github:owner/repo/path — issue #30.
+  /^github:[^?#@\s]+$/i
 ];
 
 function isBenignAssignmentValue(value: string): boolean {
@@ -75,6 +77,47 @@ function shannonEntropy(input: string): number {
   return entropy;
 }
 
+/** Candidate charsets, tightest alphabet first (spec 024). */
+export type CandidateCharset = "hex" | "base32" | "base62" | "base64" | "other";
+
+/** Max Shannon entropy (bits/char) of each charset alphabet; mixed values score on the base64 scale. */
+const CHARSET_ALPHABET_BITS: Record<CandidateCharset, number> = {
+  hex: Math.log2(16),
+  base32: Math.log2(32),
+  base62: Math.log2(62),
+  base64: Math.log2(64),
+  other: Math.log2(64)
+};
+
+export function detectCharset(value: string): CandidateCharset {
+  if (/^[0-9a-fA-F]+$/.test(value)) {
+    return "hex";
+  }
+  if (/^[A-Za-z2-7=]+$/.test(value)) {
+    return "base32";
+  }
+  if (/^[A-Za-z0-9]+$/.test(value)) {
+    return "base62";
+  }
+  if (/^[A-Za-z0-9+/=]+$/.test(value)) {
+    return "base64";
+  }
+  return "other";
+}
+
+/** Normalize a raw Shannon score to the base64 scale (max 6.0 bits/char) for the candidate's charset. */
+export function normalizedEntropy(rawEntropy: number, charset: CandidateCharset): number {
+  return (rawEntropy / CHARSET_ALPHABET_BITS[charset]) * 6.0;
+}
+
+function entropyScore(value: string, mode: EntropyMode): number {
+  const raw = shannonEntropy(value);
+  if (mode === "absolute") {
+    return raw;
+  }
+  return normalizedEntropy(raw, detectCharset(value));
+}
+
 function inferEntropyConfidence(entropy: number, threshold: number): "low" | "medium" | "high" {
   if (entropy >= threshold + 0.6) {
     return "high";
@@ -92,6 +135,7 @@ export function findEntropySecrets(
 ): Finding[] {
   const findings: Finding[] = [];
   const ruleDefinitionFile = isRuleDefinitionFile(filePath, lines);
+  const entropyMode = options.entropyMode ?? DEFAULT_SECRET_ENTROPY_MODE;
 
   lines.forEach((line, index) => {
     for (const match of line.matchAll(GENERIC_ASSIGNMENT_REGEX)) {
@@ -113,8 +157,8 @@ export function findEntropySecrets(
         continue;
       }
 
-      const entropy = shannonEntropy(value);
-      if (entropy < options.entropyThreshold) {
+      const score = entropyScore(value, entropyMode);
+      if (score < options.entropyThreshold) {
         continue;
       }
 
@@ -123,9 +167,9 @@ export function findEntropySecrets(
         message: "Potential hardcoded secret detected via entropy heuristic",
         filePath,
         line: index + 1,
-        severity: severityFromEntropy(entropy, options.entropyThreshold),
-        confidence: inferEntropyConfidence(entropy, options.entropyThreshold),
-        evidence: `token-like string length=${value.length} entropy=${entropy.toFixed(2)}`,
+        severity: severityFromEntropy(score, options.entropyThreshold),
+        confidence: inferEntropyConfidence(score, options.entropyThreshold),
+        evidence: `token-like string length=${value.length} entropy=${score.toFixed(2)}`,
         remediation: "Move secret-like values into environment variables or a secret manager.",
         kind: "secret",
         detectionMethod: "entropy"
