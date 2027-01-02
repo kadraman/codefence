@@ -30,6 +30,8 @@ An exit code of 1 is an intentional security result, not a crashed scan.
 
 Use `--only code,deps` to select aspects explicitly or `--skip deps` to exclude one. `--skip` is applied after `--only`.
 
+The `code` aspect scans source and config files by extension: `.ts`, `.tsx`, `.js`, `.jsx`, `.mjs`, `.cjs`, `.py`, `.java`, `.cs`, `.go`, `.rb`, `.c`, `.h`, `.cpp`, `.cc`, `.cxx`, `.hpp`, `.hh`, `.ipp`, `.json`, `.yaml`, `.yml`, `.env`, `.ini`, `.conf` (plus any file named `.env`).
+
 ## Scan options
 
 | Option | Description |

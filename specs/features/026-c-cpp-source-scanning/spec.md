@@ -2,7 +2,7 @@
 title: "C/C++ Source Scanning"
 id: 26
 slug: "c-cpp-source-scanning"
-status: draft
+status: in-progress
 authors: ["@kadraman"]
 created: "2027-01-02"
 updated: "2027-01-02"
@@ -121,8 +121,8 @@ None required. Users who want the old behavior can exclude paths via existing ig
 
 ## Future Enhancements
 
-- C/C++ dependency scanning via vcpkg (`vcpkg.json`), Conan (`conanfile.txt`), or CMake `FetchContent` — requires a custom OSV-compatible provider (OSV has no C/C++ ecosystem); file a separate issue before implementing.
-- `.ino` (Arduino) and Objective-C `.m`/`.mm` extensions.
+- C/C++ dependency scanning via vcpkg (`vcpkg.json`), Conan (`conanfile.txt`), or CMake `FetchContent` — requires a custom OSV-compatible provider (OSV has no C/C++ ecosystem): https://github.com/kadraman/codefence/issues/39
+- `.ino` (Arduino) and Objective-C `.m`/`.mm` extensions: https://github.com/kadraman/codefence/issues/38
 
 ## Open Questions
 
