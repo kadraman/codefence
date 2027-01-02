@@ -5,7 +5,7 @@
 ### Added
 
 - C/C++ source scanning: `.c`, `.h`, `.cpp`, `.cc`, `.cxx`, `.hpp`, `.hh`, and `.ipp` files are now scanned by the `code` aspect, with new C/C++-scoped secure-coding rules `no-gets`, `no-unsafe-str-fn`, `no-system-popen`, and `no-exec-family` (issue #33, spec 026). Repositories with C/C++ files may report new findings where `codefence scan` previously exited 0 — intended.
-- New `codefence scan --changed` mode scans every task-changed path — staged, unstaged, and untracked files — with NUL-safe path parsing; it cannot be combined with `--staged`, and `--paths` still overrides Git change discovery. The installed AI guardrail templates now require `codefence scan --changed` (with `codefence scan --staged` as an additional check), so a scan that exits 0 can no longer have missed unstaged or untracked task changes (issue #31, spec 033).
+- New `codefence scan --changed` mode scans every task-changed path — staged, unstaged, and untracked files — with NUL-safe path parsing (whitespace in filenames preserved) and discovery anchored at the repository root, so it works from any subdirectory; it cannot be combined with `--staged`, and `--paths` still overrides Git change discovery. The installed AI guardrail templates now require `codefence scan --changed` (with `codefence scan --staged` as an additional check), so a scan that exits 0 can no longer have missed unstaged or untracked task changes (issue #31, spec 033).
 
 ### Changed
 

@@ -101,3 +101,56 @@ test("getAllChangedFiles falls back to the index diff when the repo has no commi
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("getAllChangedFiles preserves whitespace in filenames exactly (no trimming)", () => {
+  const dir = makeRepo();
+  write(dir, "committed.ts");
+  git(dir, ["add", "."]);
+  git(dir, ["commit", "-q", "-m", "init"]);
+  write(dir, " leading.ts"); // leading space: allowed on all platforms
+  const posixOnly = process.platform !== "win32";
+  if (posixOnly) {
+    write(dir, "trailing.ts "); // trailing space: POSIX only (Win32 strips it)
+    write(dir, "new\nline.ts"); // newline in name: POSIX only
+  }
+  const previous = process.cwd();
+  process.chdir(dir);
+  try {
+    const files = getAllChangedFiles();
+    assert.ok(files.includes(" leading.ts"), `missing leading-space name: ${JSON.stringify(files)}`);
+    if (posixOnly) {
+      assert.ok(files.includes("trailing.ts "), `missing trailing-space name: ${JSON.stringify(files)}`);
+      assert.ok(files.includes("new\nline.ts"), `missing newline name: ${JSON.stringify(files)}`);
+    }
+    for (const f of files) {
+      assert.ok(fs.existsSync(path.join(dir, f)), `returned name does not resolve: ${JSON.stringify(f)}`);
+    }
+  } finally {
+    process.chdir(previous);
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("getAllChangedFiles from a nested subdirectory uses a single repo-root-based path base", () => {
+  const dir = makeRepo();
+  write(dir, "root.ts");
+  write(dir, "sub/nested.ts");
+  git(dir, ["add", "."]);
+  git(dir, ["commit", "-q", "-m", "init"]);
+  write(dir, "root.ts", "modified\n"); // unstaged change outside the subdir
+  write(dir, "sub/nested.ts", "modified\n"); // unstaged change inside the subdir
+  write(dir, "untracked-root.ts"); // untracked outside the subdir
+  write(dir, "sub/untracked-sub.ts"); // untracked inside the subdir
+  const previous = process.cwd();
+  process.chdir(path.join(dir, "sub"));
+  try {
+    const files = getAllChangedFiles();
+    assert.deepEqual(files, ["../root.ts", "../untracked-root.ts", "nested.ts", "untracked-sub.ts"]);
+    for (const f of files) {
+      assert.ok(fs.existsSync(path.resolve(path.join(dir, "sub"), f)), `bad path base: ${JSON.stringify(f)}`);
+    }
+  } finally {
+    process.chdir(previous);
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

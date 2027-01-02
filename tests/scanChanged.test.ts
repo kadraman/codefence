@@ -120,3 +120,31 @@ test("buildScanContext default mode keeps unstaged-only behavior", () => {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("buildScanContext --changed from a nested directory discovers changes repo-wide", () => {
+  const dir = makeRepo();
+  fs.mkdirSync(path.join(dir, "sub"), { recursive: true });
+  write(dir, "sub/inner.ts", "export const e = 1;\n");
+  const previous = process.cwd();
+  process.chdir(path.join(dir, "sub"));
+  try {
+    const options = parseScanArgv(["--changed"]);
+    assert.ok(!("help" in options));
+    const context = buildScanContext(options);
+    assert.deepEqual(context.files, [
+      "../committed.ts",
+      "../package.json",
+      "../staged.ts",
+      "../untracked.ts",
+      "../with space.ts",
+      "inner.ts"
+    ]);
+    for (const f of context.files) {
+      assert.ok(fs.existsSync(path.resolve(path.join(dir, "sub"), f)), `bad path base: ${JSON.stringify(f)}`);
+    }
+    assert.deepEqual(resolveAspects(options, context.files), ["code", "deps"]);
+  } finally {
+    process.chdir(previous);
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
