@@ -89,6 +89,14 @@ const supportedExtensions = new Set([
   ".cs",
   ".go",
   ".rb",
+  ".c",
+  ".h",
+  ".cpp",
+  ".cc",
+  ".cxx",
+  ".hpp",
+  ".hh",
+  ".ipp",
   ".json",
   ".yaml",
   ".yml",
@@ -171,8 +179,12 @@ function scanLegacyRules(filePath: string, lines: string[]): Finding[] {
   const findings: Finding[] = [];
   const windowedRules: Rule[] = [];
   const plainRules: Rule[] = [];
+  const ext = path.extname(filePath).toLowerCase();
 
   for (const rule of rules) {
+    if (rule.extensions && !rule.extensions.includes(ext)) {
+      continue;
+    }
     if (rule.testWithWindow) {
       windowedRules.push(rule);
     } else {

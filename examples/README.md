@@ -37,6 +37,22 @@ Note: git-changed scans ignore `examples/` by default. Explicit `--paths` includ
 
 Scans against these fixtures are expected to **exit with code 1** (findings are intentional). Use them to verify rules, not as a clean baseline.
 
+## Secure-coding fixtures
+
+Path: `examples/code/`
+
+Source fixtures that intentionally trigger built-in secure-coding rules.
+
+| Fixture    | Typical built-in rule IDs                                             |
+| ---------- | --------------------------------------------------------------------- |
+| `unsafe.c` | `no-gets`, `no-unsafe-str-fn`, `no-system-popen`, `no-exec-family`  |
+
+```bash
+node dist/src/cli.js scan --paths examples/code
+```
+
+Scans against these fixtures are expected to **exit with code 1** (findings are intentional).
+
 ## Dependency-scanning fixtures
 
 Path: `examples/deps/`

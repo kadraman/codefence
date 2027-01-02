@@ -37,4 +37,6 @@ export interface Rule {
   /** When set, the scanner passes line context (sliding window + method block). */
   testWithWindow?: (line: string, context: LineScanContext) => boolean;
   windowSize?: number;
+  /** When set, the rule only applies to files with one of these extensions (lowercase, e.g. ".c"). */
+  extensions?: readonly string[];
 }
