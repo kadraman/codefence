@@ -1,5 +1,5 @@
 import path from "node:path";
-import { getChangedFiles } from "../git";
+import { getAllChangedFiles, getChangedFiles } from "../git";
 import { expandScanPaths } from "../scanner";
 import { codeAspect } from "./aspects/code";
 import { depsAspect } from "./aspects/deps";
@@ -27,7 +27,11 @@ function filesForExplicitPaths(paths: string[], cwd: string): string[] {
 export function buildScanContext(options: ScanOptions): ScanContext {
   const cwd = process.cwd();
   const files =
-    options.paths.length > 0 ? filesForExplicitPaths(options.paths, cwd) : getChangedFiles(options.staged);
+    options.paths.length > 0
+      ? filesForExplicitPaths(options.paths, cwd)
+      : options.changed
+        ? getAllChangedFiles()
+        : getChangedFiles(options.staged);
 
   const depsManifestPaths =
     options.deps.scope === "tree"

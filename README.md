@@ -24,7 +24,7 @@ Add an npm script if you want a consistent local command:
 ```json
 {
   "scripts": {
-    "codefence": "codefence scan --staged"
+    "codefence": "codefence scan --changed"
   }
 }
 ```

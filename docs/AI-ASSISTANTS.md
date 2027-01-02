@@ -13,7 +13,7 @@ npm install -D codefence
 ```json
 {
   "scripts": {
-    "codefence": "codefence scan --staged",
+    "codefence": "codefence scan --changed",
     "install:guardrails-ai": "codefence install"
   }
 }
@@ -69,7 +69,7 @@ Re-run `codefence install` after upgrading `codefence` to refresh the managed se
 
 With the rule loaded, the agent should **automatically**:
 
-- Run `codefence scan --staged` before completing tasks
+- Run `codefence scan --changed` before completing tasks (covers staged, unstaged, and untracked changes), then `codefence scan --staged` as an additional check
 - Fix any findings and re-run until exit 0
 
 Optional nudge if it skips rules: "follow the codefence-guardrails markers in AGENTS.md".
@@ -92,7 +92,7 @@ Optional nudge if it skips rules: "follow the codefence-guardrails markers in AG
 
 ```mermaid
 flowchart TD
-  A[codefence scan --staged] --> B{exit 0?}
+  A[codefence scan --changed] --> B{exit 0?}
   B -->|no| C[Fix findings]
   C --> A
   B -->|yes| D[Task complete]
@@ -104,7 +104,7 @@ flowchart TD
 
 | Step | Command | Stop when |
 | ---- | ------- | --------- |
-| Local guardrails | `codefence scan --staged` | Exit 0 |
+| Local guardrails | `codefence scan --changed` (then `codefence scan --staged`) | Exit 0 |
 
 ---
 
@@ -116,7 +116,7 @@ Ask in chat:
 What are the guardrails steps before I can finish a task?
 ```
 
-It should describe: run `codefence scan --staged`, fix findings, repeat until exit 0.
+It should describe: run `codefence scan --changed`, fix findings, repeat until exit 0 (plus `codefence scan --staged` as an additional check).
 
 ---
 

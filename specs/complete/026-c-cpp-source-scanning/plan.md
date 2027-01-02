@@ -1,7 +1,7 @@
 ---
 spec: 026-c-cpp-source-scanning
 issue: "https://github.com/kadraman/codefence/issues/33"
-status: in-progress
+status: complete
 ---
 
 # Implementation Plan: C/C++ Source Scanning (spec 026)

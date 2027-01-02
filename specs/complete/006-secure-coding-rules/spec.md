@@ -32,6 +32,20 @@ AI assistants may introduce `eval`, `shell: true`, or insecure `http://` endpoin
 | `no-shell-true` | medium | `shell\s*:\s*true` | Avoid child_process with shell enabled unless strictly necessary |
 | `no-insecure-http` | medium | `http://` not followed by localhost/127.0.0.1 | Use HTTPS for remote endpoints |
 
+Spec 026 extends this table with C/C++-scoped rules that apply only to C/C++ file extensions (via the optional `Rule.extensions` field):
+
+| ID | Severity | Detection | Message |
+
+|----|----------|-----------|---------|
+
+| `no-gets` | high | `\bgets\s*\(` | Use fgets with a bounded buffer instead of gets |
+
+| `no-unsafe-str-fn` | high | `\b(strcpy|strcat|sprintf|vsprintf)\s*\(` | Use bounded alternatives (strncpy/strlcpy, snprintf) |
+
+| `no-system-popen` | high | `\b(system|popen)\s*\(` | Avoid shell execution; use exec* with an argument vector |
+
+| `no-exec-family` | medium | `\b(execl|execle|execlp|execv|execve|execvp)\s*\(` | Prefer execve with a vetted environment and argument vector |
+
 ### File filtering
 
 Uses scannable extensions and ignore logic from `src/scanner.ts` and `src/scan/ignorePaths.ts`. Skips binaries and known heavy directories.
