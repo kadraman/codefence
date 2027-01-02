@@ -40,6 +40,7 @@ The `code` and `secret` aspects gate on `supportedExtensions` in `src/scanner.ts
    | `no-exec-family` | medium | `\b(execl|execle|execlp|execv|execve|execvp)\s*\(` | Prefer execve with a vetted environment and argument vector |
 
    Exact regexes and severities are tuned during implementation against `examples/` fixtures; the locked tests in `tests/severity.test.ts`, `tests/scanner.test.ts`, `tests/scanOutput.test.ts` must keep passing unchanged.
+   Each C/C++ rule sets `extensions` to the C/C++ extension set (new optional `Rule.extensions` field, enforced in `scanLegacyRules` in `src/scanner.ts`), so these rules apply only to C/C++ files — e.g. Ruby `gets`/`sprintf` must not trigger them. Language-agnostic rules (`no-eval`, `no-shell-true`, `no-insecure-http`) and the secret engine apply to every scannable file regardless.
 4. Findings from C/C++ files use the existing `kind: "code"` / `kind: "secret"` model — no output format changes.
 
 ### CLI Surface

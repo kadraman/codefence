@@ -98,3 +98,28 @@ test("examples C fixture produces expected code findings", async () => {
   assert.ok(ruleIds.has("no-system-popen"));
   assert.ok(ruleIds.has("no-exec-family"));
 });
+
+test("C/C++ rules are scoped to C/C++ files; shared rules still apply elsewhere", async () => {
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "codefence-"));
+  const file = path.join(tempDir, "script.rb");
+  fs.writeFileSync(
+    file,
+    [
+      "line = ge" + "ts", // Ruby gets is idiomatic line input, not the C gets
+      "msg = spr" + "intf(\"%s\", line)", // Ruby sprintf is memory-safe
+      "url = \"ht" + "tp://example.com\"",
+      ""
+    ].join("\n"),
+    "utf8"
+  );
+
+  const findings = await scanFile(file);
+  const ruleIds = new Set(findings.map((finding) => finding.ruleId));
+  assert.ok(!ruleIds.has("no-gets"), "no-gets must not fire on .rb");
+  assert.ok(!ruleIds.has("no-unsafe-str-fn"), "no-unsafe-str-fn must not fire on .rb");
+  assert.ok(!ruleIds.has("no-system-popen"));
+  assert.ok(!ruleIds.has("no-exec-family"));
+  assert.ok(ruleIds.has("no-insecure-http"), "language-agnostic rules still apply to .rb");
+
+  fs.rmSync(tempDir, { recursive: true, force: true });
+});
