@@ -2,7 +2,7 @@
 title: "Changed-Path Scan Mode (`--changed`) + Guardrail Template Fix"
 id: 33
 slug: "changed-path-scan"
-status: in-progress
+status: complete
 authors: ["@kadraman"]
 created: "2027-01-02"
 updated: "2027-01-02"
