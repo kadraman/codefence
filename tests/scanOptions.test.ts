@@ -250,6 +250,18 @@ test("parseScanArgv parses secret engine flags", () => {
   assert.equal(parsed.secret.minConfidence, "medium");
 });
 
+test("parseScanArgv parses --secret-entropy-mode and defaults to normalized", () => {
+  const defaults = parseScanArgv(["--staged"]);
+  assert.ok(!("help" in defaults));
+  assert.equal(defaults.secret.entropyMode, "normalized");
+
+  const parsed = parseScanArgv(["--secret-entropy-mode", "absolute"]);
+  assert.ok(!("help" in parsed));
+  assert.equal(parsed.secret.entropyMode, "absolute");
+
+  assert.throws(() => parseScanArgv(["--secret-entropy-mode", "binary"]), /Invalid entropy mode/);
+});
+
 test("parseScanArgv reads codefence-config.yml and env overrides it", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "codefence-config-"));
   const previousCwd = process.cwd();

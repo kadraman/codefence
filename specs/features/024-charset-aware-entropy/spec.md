@@ -2,10 +2,10 @@
 title: "Charset-Aware Secret Entropy"
 id: 24
 slug: "charset-aware-entropy"
-status: draft
+status: in-progress
 authors: ["@kadraman"]
 created: "2026-12-26"
-updated: "2026-12-26"
+updated: "2027-01-02"
 issue: "https://github.com/kadraman/codefence/issues/20"
 area: secrets
 ---
@@ -45,7 +45,7 @@ Flag when `normalized >= entropyThreshold`. The existing `--secret-entropy-thres
   - otherwise: treat as base64-scale (current behavior) so mixed punctuation strings are unchanged.
 - `minLength` (default 12) applies to the raw candidate length, unchanged.
 - Severity mapping stays relative to the threshold: +1.0 → critical, +0.6 → high, else medium — now computed from the normalized score.
-- Evidence string reports both raw and normalized entropy plus detected charset, e.g. `token-like string length=40 entropy=4.00 normalized=6.00 charset=hex`.
+- Evidence string keeps the pinned shape `token-like string length=<n> entropy=<x.xx>` where the number is the decision score (normalized in `normalized` mode, raw Shannon in `absolute` mode). The locked regression test `tests/secretEngine.entropyPrecision.test.ts` end-anchors this format, so raw/normalized/charset are not appended to the evidence string (deviation from the original proposal, per the locked-behavior policy in AGENTS.md).
 - Backward compatibility: `--secret-entropy-mode <normalized|absolute>` (default `normalized`), `CODEFENCE_SECRET_ENTROPY_MODE`, and `secret.entropy_mode` in `codefence-config.yml`. `absolute` reproduces today's behavior exactly.
 
 ### CLI Surface
@@ -96,6 +96,17 @@ Pattern-definition keys (`pattern`, `patterns`, `pattern-regex`, `pattern-either
 - Integration: `examples/secrets`-style fixture with a hex secret flagged under default mode, not flagged under `--secret-entropy-mode absolute` (pre-024 behavior).
 - Regression: high-entropy `pattern` literal outside a rule file is detected; inside a rule bundle it is not.
 - `npm test`, `npm run lint`, and `codefence scan --staged` must pass.
+
+## Implementation Checklist
+
+- [x] `detectCharset` + `normalizedEntropy` in `src/scan/secret/entropy.ts`; decision score = normalized (default) or raw (`absolute` mode)
+- [x] `SecretScanOptions.entropyMode` (optional, defaults to `normalized`), `DEFAULT_SECRET_ENTROPY_MODE` in `src/scan/secret/types.ts`
+- [x] `parseEntropyMode` + `CODEFENCE_SECRET_ENTROPY_MODE` in `src/scan/secret/config.ts`
+- [x] `--secret-entropy-mode` flag + help text in `src/scan/parseOptions.ts`; `secret.entropy_mode` in `src/scan/repoConfig.ts`; cache key in `src/scan/secret/rulesCache.ts`
+- [x] Unit/integration tests in `tests/secretEngine.entropyCharset.test.ts` (hex/base32/base64/base62/mixed, mode flag, evidence shape, severity from normalized score, absolute-mode back-compat); CLI/env/config parse tests in `tests/scanOptions.test.ts` and `tests/repoConfig.test.ts`
+- [x] Locked tests (`tests/secretEngine.*.test.ts`, `tests/severity.test.ts`, `tests/scanner.test.ts`, `tests/scanOutput.test.ts`) pass unchanged (229 tests, 0 failures)
+- [x] Docs: `docs/cli-reference.md`, `docs/configuration.md`, `docs/secret-rules.md`, `examples/codefence-config.yml.example`, `CHANGELOG.md`
+- [ ] `npm test`, `npm run lint`, `npm run test:docs`, and `codefence scan --staged` pass
 
 ## References
 

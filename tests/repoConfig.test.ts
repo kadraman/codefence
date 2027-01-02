@@ -51,6 +51,40 @@ secret:
   }
 });
 
+test("loadRepoScanDefaults parses secret.entropy_mode and rejects invalid values", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "codefence-config-mode-"));
+  fs.writeFileSync(
+    path.join(dir, "codefence-config.yml"),
+    `version: 1\nsecret:\n  entropy_mode: absolute\n`,
+    "utf8"
+  );
+  try {
+    assert.equal(loadRepoScanDefaults(dir).secret.entropyMode, "absolute");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "codefence-config.yml"), "version: 1\n", "utf8");
+  try {
+    assert.equal(loadRepoScanDefaults(dir).secret.entropyMode, "normalized");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(
+    path.join(dir, "codefence-config.yml"),
+    `version: 1\nsecret:\n  entropy_mode: binary\n`,
+    "utf8"
+  );
+  try {
+    assert.throws(() => loadRepoScanDefaults(dir), /Invalid entropy mode/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("loadRepoScanDefaults accepts boolean-ish values for on/off fields", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "codefence-config-bool-ish-"));
   fs.writeFileSync(

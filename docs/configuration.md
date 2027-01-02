@@ -71,10 +71,11 @@ See [Dependency scanning](dependency-scanning.md) for examples.
 - `rules_refresh`: refresh the remote bundle before scanning
 - `rules_cache_ttl`: remote bundle cache lifetime
 - `entropy_threshold`: generic entropy threshold; default `4.2`
+- `entropy_mode`: `normalized` (charset-aware, default) or `absolute` (raw Shannon bits/char)
 - `min_length`: minimum entropy candidate length; default `12`
 - `min_confidence`: `low`, `medium`, or `high`
 
-Environment variables: `CODEFENCE_SECRET_RULES`, `CODEFENCE_SECRET_DEFAULT_RULES`, `CODEFENCE_SECRET_DEFAULT_RULES_VERSION`, `CODEFENCE_SECRET_RULES_UPDATE_URL`, `CODEFENCE_SECRET_RULES_REFRESH`, `CODEFENCE_SECRET_RULES_CACHE_TTL`, `CODEFENCE_SECRET_ENTROPY_THRESHOLD`, `CODEFENCE_SECRET_MIN_LENGTH`, and `CODEFENCE_SECRET_MIN_CONFIDENCE`.
+Environment variables: `CODEFENCE_SECRET_RULES`, `CODEFENCE_SECRET_DEFAULT_RULES`, `CODEFENCE_SECRET_DEFAULT_RULES_VERSION`, `CODEFENCE_SECRET_RULES_UPDATE_URL`, `CODEFENCE_SECRET_RULES_REFRESH`, `CODEFENCE_SECRET_RULES_CACHE_TTL`, `CODEFENCE_SECRET_ENTROPY_THRESHOLD`, `CODEFENCE_SECRET_ENTROPY_MODE`, `CODEFENCE_SECRET_MIN_LENGTH`, and `CODEFENCE_SECRET_MIN_CONFIDENCE`.
 
 See [Secret rules](secret-rules.md) before setting a rule-pack version.
 

@@ -7,6 +7,7 @@ import {
   defaultSecretScanOptions,
   parseConfidenceLevel,
   parseDurationMs,
+  parseEntropyMode,
   parsePositiveNumber
 } from "./secret/config";
 import { SecretScanOptions } from "./secret/types";
@@ -183,6 +184,7 @@ function parseSecretOptions(
   const entropyThreshold = readFlagValue(cacheTtl.rest, "--secret-entropy-threshold");
   const minLength = readFlagValue(entropyThreshold.rest, "--secret-min-length");
   const minConfidence = readFlagValue(minLength.rest, "--secret-min-confidence");
+  const entropyMode = readFlagValue(minConfidence.rest, "--secret-entropy-mode");
 
   const secret: SecretScanOptions = {
     ...defaults,
@@ -203,6 +205,8 @@ function parseSecretOptions(
             defaults.entropyThreshold,
             "Secret entropy threshold"
           ),
+    entropyMode:
+      entropyMode.value === null ? defaults.entropyMode : parseEntropyMode(entropyMode.value, defaults.entropyMode),
     minLength:
       minLength.value === null
         ? defaults.minLength
@@ -215,7 +219,7 @@ function parseSecretOptions(
 
   return {
     secret,
-    rest: minConfidence.rest.filter((arg) => arg !== "--secret-rules-refresh")
+    rest: entropyMode.rest.filter((arg) => arg !== "--secret-rules-refresh")
   };
 }
 
@@ -359,6 +363,7 @@ Options:
   --secret-rules-refresh             Force remote secret rule refresh
   --secret-rules-cache-ttl <dur>     Remote rule cache TTL (for example 24h)
   --secret-entropy-threshold <n>     Entropy threshold for generic secret detection
+  --secret-entropy-mode <mode>       Entropy scoring mode: normalized (default, charset-aware) or absolute (raw)
   --secret-min-length <n>            Minimum candidate length for entropy checks
   --secret-min-confidence <level>    Filter secret findings below low|medium|high confidence
   -h, --help                         Show this help
@@ -393,6 +398,7 @@ Environment:
   CODEFENCE_SECRET_RULES_REFRESH    Same as --secret-rules-refresh
   CODEFENCE_SECRET_RULES_CACHE_TTL  Same as --secret-rules-cache-ttl
   CODEFENCE_SECRET_ENTROPY_THRESHOLD Same as --secret-entropy-threshold
+  CODEFENCE_SECRET_ENTROPY_MODE     Same as --secret-entropy-mode
   CODEFENCE_SECRET_MIN_LENGTH       Same as --secret-min-length
   CODEFENCE_SECRET_MIN_CONFIDENCE   Same as --secret-min-confidence
 

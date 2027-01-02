@@ -50,6 +50,10 @@ secret:
   rules_cache_ttl: 24h
   # Env override: CODEFENCE_SECRET_ENTROPY_THRESHOLD
   entropy_threshold: "4.2"
+  # Env override: CODEFENCE_SECRET_ENTROPY_MODE (normalized|absolute)
+  # normalized scores entropy on the charset-adjusted base64 scale (default);
+  # absolute uses raw Shannon bits/char (previous behavior).
+  entropy_mode: normalized
   # Env override: CODEFENCE_SECRET_MIN_LENGTH
   min_length: "12"
   # Env override: CODEFENCE_SECRET_MIN_CONFIDENCE (low|medium|high)
