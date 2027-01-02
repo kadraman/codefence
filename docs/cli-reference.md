@@ -37,7 +37,8 @@ The `code` aspect scans source and config files by extension: `.ts`, `.tsx`, `.j
 | Option | Description |
 | ------ | ----------- |
 | `--staged` | Scan staged Git files instead of the default Git change set |
-| `--paths <files...>` | Scan explicit files or directories, bypassing Git change discovery |
+| `--changed` | Scan all task-changed files (staged + unstaged + untracked); cannot be combined with `--staged` |
+| `--paths <files...>` | Scan explicit files or directories, bypassing Git change discovery (overrides `--staged`/`--changed`) |
 | `--only <aspects>` | Run only comma-separated aspects: `code`, `deps`, or `code,deps` |
 | `--skip <aspects>` | Skip comma-separated aspects after aspect selection |
 | `--format <table\|json>` | Write a human table or newline-delimited JSON findings to stdout |

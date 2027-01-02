@@ -2,7 +2,7 @@
 title: "Charset-Aware Secret Entropy"
 id: 24
 slug: "charset-aware-entropy"
-status: in-progress
+status: complete
 authors: ["@kadraman"]
 created: "2026-12-26"
 updated: "2027-01-02"
@@ -106,7 +106,7 @@ Pattern-definition keys (`pattern`, `patterns`, `pattern-regex`, `pattern-either
 - [x] Unit/integration tests in `tests/secretEngine.entropyCharset.test.ts` (hex/base32/base64/base62/mixed, mode flag, evidence shape, severity from normalized score, absolute-mode back-compat); CLI/env/config parse tests in `tests/scanOptions.test.ts` and `tests/repoConfig.test.ts`
 - [x] Locked tests (`tests/secretEngine.*.test.ts`, `tests/severity.test.ts`, `tests/scanner.test.ts`, `tests/scanOutput.test.ts`) pass unchanged (229 tests, 0 failures)
 - [x] Docs: `docs/cli-reference.md`, `docs/configuration.md`, `docs/secret-rules.md`, `examples/codefence-config.yml.example`, `CHANGELOG.md`
-- [ ] `npm test`, `npm run lint`, `npm run test:docs`, and `codefence scan --staged` pass
+- [x] `npm test`, `npm run lint`, `npm run test:docs`, and `codefence scan --staged` pass
 
 ## References
 

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Added
+
+- C/C++ source scanning: `.c`, `.h`, `.cpp`, `.cc`, `.cxx`, `.hpp`, `.hh`, and `.ipp` files are now scanned by the `code` aspect, with new C/C++-scoped secure-coding rules `no-gets`, `no-unsafe-str-fn`, `no-system-popen`, and `no-exec-family` (issue #33, spec 026). Repositories with C/C++ files may report new findings where `codefence scan` previously exited 0 — intended.
+- New `codefence scan --changed` mode scans every task-changed path — staged, unstaged, and untracked files — with NUL-safe path parsing (whitespace in filenames preserved) and discovery anchored at the repository root, so it works from any subdirectory; it cannot be combined with `--staged`, and `--paths` still overrides Git change discovery. The installed AI guardrail templates now require `codefence scan --changed` (with `codefence scan --staged` as an additional check), so a scan that exits 0 can no longer have missed unstaged or untracked task changes (issue #31, spec 033).
+
 ### Changed
 
 - Generic `secret-high-entropy` detection now scores candidates with charset-aware normalized entropy by default: the Shannon entropy of a token-like value is normalized by its detected charset (hex, base32, base62, base64, or mixed) to the base64 scale (max 6.0 bits/char), so pure-hex secrets (raw entropy maxes at 4.0) are detectable at the default `4.2` threshold (issue #20, spec 024). `--secret-entropy-mode absolute` (also `CODEFENCE_SECRET_ENTROPY_MODE` or `secret.entropy_mode` in `codefence-config.yml`) restores the previous raw bits/char scoring.

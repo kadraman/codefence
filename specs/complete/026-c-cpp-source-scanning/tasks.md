@@ -1,7 +1,7 @@
 ---
 spec: 026-c-cpp-source-scanning
 issue: "https://github.com/kadraman/codefence/issues/33"
-status: in-progress
+status: complete
 ---
 
 # Tasks: C/C++ Source Scanning (spec 026)
@@ -22,5 +22,5 @@ Ordered, checkable units with repo paths. Plan detail in `plan.md`; behavior con
 - [x] Scope C/C++ rules to C/C++ extensions via `Rule.extensions` (PR #40 review finding: Ruby `gets`/`sprintf` false positives) + `.rb` regression test — `src/types.ts`, `src/rules/index.ts`, `src/scanner.ts`, `tests/scanner.test.ts`
 - [x] Spec status `draft` → `in-progress` in `specs/features/026-c-cpp-source-scanning/spec.md` and `specs/STATUS.md`
 - [x] GitHub issue #33 set to In progress with plan/tasks links
-- [ ] On merge: move folder to `specs/complete/`, set status `complete` in spec + STATUS.md, note rule-table extension in `specs/complete/006-secure-coding-rules/spec.md`
-- [ ] File follow-up issue for C/C++ deps (vcpkg/conan/CMake via custom provider) — listed under Future Enhancements in `spec.md`
+- [x] On merge: move folder to `specs/complete/`, set status `complete` in spec + STATUS.md, note rule-table extension in `specs/complete/006-secure-coding-rules/spec.md`
+- [x] File follow-up issue for C/C++ deps (vcpkg/conan/CMake via custom provider) — listed under Future Enhancements in `spec.md`

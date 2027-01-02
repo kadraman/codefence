@@ -2,7 +2,7 @@
 title: "C/C++ Source Scanning"
 id: 26
 slug: "c-cpp-source-scanning"
-status: in-progress
+status: complete
 authors: ["@kadraman"]
 created: "2027-01-02"
 updated: "2027-01-02"
@@ -111,14 +111,14 @@ None required. Users who want the old behavior can exclude paths via existing ig
 
 ## Implementation Checklist
 
-- [ ] Behavior is documented and unambiguous
-- [ ] Extensions added in `src/scanner.ts`
-- [ ] C/C++ rules added in `src/rules/index.ts`
-- [ ] Tests added/updated
-- [ ] `npm test` passes
-- [ ] `npm run lint` passes
-- [ ] `npm run codefence` passes
-- [ ] User-facing docs updated
+- [x] Behavior is documented and unambiguous
+- [x] Extensions added in `src/scanner.ts`
+- [x] C/C++ rules added in `src/rules/index.ts`
+- [x] Tests added/updated
+- [x] `npm test` passes
+- [x] `npm run lint` passes
+- [x] `npm run codefence` passes
+- [x] User-facing docs updated
 
 ## Future Enhancements
 
@@ -133,5 +133,5 @@ None required. Users who want the old behavior can exclude paths via existing ig
 ## References
 
 - `src/scanner.ts`, `src/rules/index.ts`, `src/scan/aspects/code.ts`
-- [specs/complete/006-secure-coding-rules/spec.md](../complete/006-secure-coding-rules/spec.md)
+- [specs/complete/006-secure-coding-rules/spec.md](../006-secure-coding-rules/spec.md)
 - Issue: https://github.com/kadraman/codefence/issues/33

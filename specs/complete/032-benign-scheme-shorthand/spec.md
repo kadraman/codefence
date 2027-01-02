@@ -2,7 +2,7 @@
 title: "Benign Scheme Shorthand Values"
 id: 32
 slug: "benign-scheme-shorthand"
-status: in-progress
+status: complete
 authors: ["@kadraman"]
 created: "2027-01-02"
 updated: "2027-01-02"
@@ -10,7 +10,7 @@ issue: "https://github.com/kadraman/codefence/issues/30"
 area: secrets
 related:
   - "specs/complete/025-entropy-candidate-precision/spec.md"
-  - "specs/features/024-charset-aware-entropy/spec.md"
+  - "specs/complete/024-charset-aware-entropy/spec.md"
 ---
 
 # Feature Specification: Benign Scheme Shorthand Values
@@ -62,7 +62,7 @@ The `https://` value is skipped by the existing patterns; the `github:` shorthan
 
 - [x] `github:` path-only shorthand added to `BENIGN_VALUE_PATTERNS`
 - [x] Regression tests for issue #30 in `tests/secretEngine.entropyBenignSchemes.test.ts` (positive and negative controls)
-- [ ] `npm run lint`, `npm test`, `npm run test:docs`, and `codefence scan --staged` pass
+- [x] `npm run lint`, `npm test`, `npm run test:docs`, and `codefence scan --staged` pass
 - [x] Docs mention the shorthand-scheme exclusion in `docs/secret-rules.md`
 
 ## References

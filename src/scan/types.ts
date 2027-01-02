@@ -24,6 +24,8 @@ export interface ScanContext {
 
 export interface ScanOptions {
   staged: boolean;
+  /** `--changed`: scan staged + unstaged + untracked task-changed paths. Optional so existing programmatic ScanOptions keep compiling. */
+  changed?: boolean;
   paths: string[];
   /** Relative path prefixes ignored for git-based code scanning. */
   gitIgnoredPrefixes: string[];

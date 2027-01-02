@@ -273,8 +273,15 @@ export function parseScanArgv(argv: string[]): ParseScanResult {
     ? ignoredPrefixesEnv.split(",").map((part) => part.trim()).filter(Boolean)
     : configDefaults.gitIgnoredPrefixes;
 
+  const staged = skipParsed.rest.includes("--staged");
+  const changed = skipParsed.rest.includes("--changed");
+  if (staged && changed) {
+    throw new Error("--staged and --changed cannot be used together; use --changed to cover staged, unstaged, and untracked changes");
+  }
+
   return {
-    staged: skipParsed.rest.includes("--staged"),
+    staged,
+    changed,
     paths,
     gitIgnoredPrefixes,
     defaultAspects: configDefaults.aspects,
@@ -343,7 +350,8 @@ Run local secure-coding guardrails on changed or explicit paths.
 
 Options:
   --staged                           Use staged git files instead of unstaged changes
-  --paths <files...>                 Scan explicit paths (default: git-changed files)
+  --changed                          Scan all task-changed files: staged + unstaged + untracked (not with --staged)
+  --paths <files...>                 Scan explicit paths (default: git-changed files; overrides --staged/--changed)
   --only <aspects>                   Run only listed aspects (comma-separated; default: code)
   --skip <aspects>                   Skip aspects (applied after --only)
   --format <table|json>              Findings as table (stdout) or NDJSON (stdout; progress on stderr)
@@ -403,6 +411,7 @@ Environment:
   CODEFENCE_SECRET_MIN_CONFIDENCE   Same as --secret-min-confidence
 
 Examples:
+  ${cliInvocation("scan", "--changed")}
   ${cliInvocation("scan", "--staged")}
   ${cliInvocation("scan", "--staged --only deps")}
   ${cliInvocation("scan", "--only deps --deps-scope tree")}

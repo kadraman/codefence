@@ -26,7 +26,7 @@ Optional npm script:
 ```json
 {
   "scripts": {
-    "codefence": "codefence scan --staged"
+    "codefence": "codefence scan --changed"
   }
 }
 ```
@@ -55,6 +55,12 @@ npx --package=codefence codefence scan --staged
 The examples below use `codefence` for readability. With a project-local devDependency, run the same commands through `npx codefence` or an npm script; with a global installation, use `codefence` directly.
 
 ## Choose a scan scope
+
+Scan all task-changed files (staged, unstaged, and untracked):
+
+```bash
+codefence scan --changed
+```
 
 Scan staged Git changes:
 
