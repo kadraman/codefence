@@ -1,18 +1,19 @@
-# Copy this to .github/workflows/fixbrief-ai.yml in the repo you want reviewed.
+# FixBrief AI pull-request review, adapted from:
+# https://github.com/kadraman/fixbrief-ai/blob/main/examples/fixbrief-ai.yml
 #
-# Settings > Secrets and variables > Actions:
+# Required setup — Settings > Secrets and variables > Actions:
 #   Secret    LLM_API_KEY    your provider's API key
 #   Variable  LLM_MODEL      model name (required; recommended gpt-6.1-terra)
-#   Variable  LLM_PROVIDER   "openai" (default) or "anthropic"
-#   Variable  LLM_BASE_URL   leave unset for OpenAI; set for DeepSeek/OpenRouter/etc.
+#   Variable  LLM_PROVIDER   optional: "openai" (default) or "anthropic"
+#   Variable  LLM_BASE_URL   optional: leave unset for OpenAI; set for other providers
 #
-# On opened/reopened the action reviews the full PR against the PR head SHA.
-# On synchronize it reviews only the new commits (before...PR head) when that
-# SHA is still an ancestor of the new head; if nothing meets the publish gate,
-# it stays silent so the earlier review remains. Inline comments are anchored
-# to GitHub's PR diff even when the model sees extra context lines.
-# Default consistency-runs is 2: agreement adjusts confidence; critical/high that
-# clear the floor still publish as one-offs.
+# Security and privacy:
+#   - Uses pull_request, never pull_request_target, and skips fork PRs so secrets
+#     are not exposed to untrusted fork code.
+#   - Sends the PR diff and bounded source context to the configured LLM provider.
+#   - Action fix briefs are uploaded as GitHub Actions artifacts and linked from reviews.
+#   - Debug artifacts stay disabled because they contain code excerpts.
+# Full reference: https://github.com/kadraman/fixbrief-ai/blob/main/docs/usage.md
 
 name: FixBrief AI - PR Review
 
@@ -26,19 +27,82 @@ permissions:
 
 jobs:
   review:
-    # Secrets aren't available to PRs from forks, so only review same-repo PRs.
+    # Secrets are unavailable to fork PRs; only review same-repository PRs.
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          fetch-depth: 0   # full history, so large diffs aren't limited by GitHub's API
-                           # and synchronize can resolve github.event.before
+          # Full history supports large diffs and incremental synchronize reviews.
+          fetch-depth: 0
 
-      - uses: kadraman/fixbrief-ai@v1
+      - uses: kadraman/fixbrief-ai@v1 # Floating v1 release line while FixBrief evolves
         with:
           api-key: ${{ secrets.LLM_API_KEY }}
           model: ${{ vars.LLM_MODEL }}
           provider: ${{ vars.LLM_PROVIDER || 'openai' }}
           base-url: ${{ vars.LLM_BASE_URL }}
+          fix-brief: true
+          debug-artifacts: false
+          # Drafts are skipped by default; ready_for_review triggers the first review.
+          skip-drafts: true
+          # Inline copy of .github/fixbrief/pricing.json; keep both copies synchronized.
+          # Inline JSON prevents the PR under review from altering repo-relative rates.
+          # Upstream snapshot: 2026-12-24; verify rates for your account and endpoint.
+          pricing: |
+            {
+              "currency": "USD",
+              "providers": {
+                "openai": {
+                  "gpt-6.3-astra": {
+                    "inputPerMillion": 8,
+                    "outputPerMillion": 40
+                  },
+                  "gpt-6.2-sol": {
+                    "inputPerMillion": 2,
+                    "outputPerMillion": 10
+                  },
+                  "gpt-6.1-terra": {
+                    "inputPerMillion": 1,
+                    "outputPerMillion": 5
+                  },
+                  "gpt-6-luna": {
+                    "inputPerMillion": 0.1,
+                    "outputPerMillion": 0.5
+                  }
+                },
+                "anthropic": {
+                  "claude-fable-5-2": {
+                    "inputPerMillion": 8,
+                    "outputPerMillion": 40,
+                    "cacheCreationPerMillion": 10,
+                    "cacheReadPerMillion": 0.2
+                  },
+                  "claude-opus-5-6": {
+                    "inputPerMillion": 4,
+                    "outputPerMillion": 20,
+                    "cacheCreationPerMillion": 5,
+                    "cacheReadPerMillion": 0.2
+                  },
+                  "claude-sonnet-5-6": {
+                    "inputPerMillion": 2,
+                    "outputPerMillion": 10,
+                    "cacheCreationPerMillion": 2.5,
+                    "cacheReadPerMillion": 0.1
+                  },
+                  "claude-haiku-5-5": {
+                    "inputPerMillion": 0.1,
+                    "outputPerMillion": 0.5,
+                    "cacheCreationPerMillion": 0.125,
+                    "cacheReadPerMillion": 0.01
+                  }
+                }
+              }
+            }
+          # Optional: limit categories (default all). Style/lint nits stay out of scope.
+          # categories: security,compliance,quality
+          # Optional: review draft PRs too.
+          # skip-drafts: false
+          # Optional: post/update a usage comment on quiet synchronize runs (default false).
+          usage-comment: true
