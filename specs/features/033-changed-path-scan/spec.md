@@ -102,7 +102,7 @@ The pre-commit hook (`codefence pre-commit` → `scan --staged`) is unchanged �
 
 ## Implementation checklist
 
-- [x] `src/git.ts`: `-z` parsing (whitespace in filenames preserved — no trimming) + `getAllChangedFiles()` with no-HEAD fallback; all git discovery runs at the repository root and returns paths relative to the caller's cwd (PR #45 review findings 1–2)
+- [x] `src/git.ts`: `-z` parsing (whitespace/backslashes in filenames preserved — no trimming, backslash normalization only on Windows) + `getAllChangedFiles()` with no-HEAD fallback; all git discovery runs at the repository root (root path stripped of only git's line ending) and returns paths relative to the caller's cwd (PR #45 review findings 1–4)
 - [x] `src/scan/types.ts` + `src/scan/parseOptions.ts`: optional `changed`, mutual exclusion, help text
 - [x] `src/scan/runner.ts`: `buildScanContext` precedence paths > changed > staged/default
 - [x] Templates + `.cursor/rules/codefence-guardrails.mdc` updated to require `--changed`

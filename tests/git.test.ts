@@ -154,3 +154,47 @@ test("getAllChangedFiles from a nested subdirectory uses a single repo-root-base
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("getAllChangedFiles works when the repository root path ends in whitespace (POSIX only)", () => {
+  if (process.platform === "win32") {
+    return; // Win32 cannot create directory names with trailing whitespace
+  }
+  const dir = path.join(os.tmpdir(), `codefence-root- ${process.pid} `); // trailing space in root path
+  fs.mkdirSync(dir, { recursive: true });
+  git(dir, ["init", "-q"]);
+  git(dir, ["config", "user.email", "test@example.com"]);
+  git(dir, ["config", "user.name", "Test"]);
+  write(dir, "committed.ts");
+  git(dir, ["add", "."]);
+  git(dir, ["commit", "-q", "-m", "init"]);
+  write(dir, "committed.ts", "modified\n");
+  const previous = process.cwd();
+  process.chdir(dir);
+  try {
+    assert.deepEqual(getAllChangedFiles(), ["committed.ts"]);
+  } finally {
+    process.chdir(previous);
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("getAllChangedFiles preserves literal backslashes in POSIX filenames (POSIX only)", () => {
+  if (process.platform === "win32") {
+    return; // backslash is a path separator on Windows
+  }
+  const dir = makeRepo();
+  write(dir, "committed.ts");
+  git(dir, ["add", "."]);
+  git(dir, ["commit", "-q", "-m", "init"]);
+  write(dir, "foo\\bar.ts"); // a file literally named foo\bar.ts
+  const previous = process.cwd();
+  process.chdir(dir);
+  try {
+    const files = getAllChangedFiles();
+    assert.deepEqual(files, ["foo\\bar.ts"]);
+    assert.ok(fs.existsSync(path.join(dir, "foo\\bar.ts")));
+  } finally {
+    process.chdir(previous);
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

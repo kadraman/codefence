@@ -12,7 +12,8 @@ function runGit(args: string[], cwd: string): string | null {
 /** Absolute path of the repository root, or null when not inside a git repo. */
 function repoRoot(): string | null {
   const out = runGit(["rev-parse", "--show-toplevel"], process.cwd());
-  return out === null ? null : out.trim();
+  // Strip only git's terminating line ending — the root path itself may end in whitespace.
+  return out === null ? null : out.replace(/\r?\n$/, "");
 }
 
 function hasHeadCommit(root: string): boolean {
@@ -21,8 +22,9 @@ function hasHeadCommit(root: string): boolean {
 
 /**
  * Run git at the repository root and split NUL-delimited (`-z`) name output.
- * Filenames are preserved exactly (no trimming — whitespace is significant);
- * returned paths are relative to `base` with forward slashes.
+ * Filenames are preserved exactly (no trimming — whitespace is significant,
+ * and on POSIX a backslash is a literal filename character, not a separator);
+ * returned paths are relative to `base` with forward slashes on Windows.
  */
 function gitNameLines(args: string[], root: string, base: string): string[] {
   const out = runGit(args, root);
@@ -33,7 +35,10 @@ function gitNameLines(args: string[], root: string, base: string): string[] {
   return out
     .split("\0")
     .filter((file) => file.length > 0)
-    .map((file) => path.relative(base, path.join(root, file)).replace(/\\/g, "/"));
+    .map((file) => {
+      const relative = path.relative(base, path.join(root, file));
+      return path.sep === "\\" ? relative.replace(/\\/g, "/") : relative;
+    });
 }
 
 export function getChangedFiles(staged = false): string[] {
